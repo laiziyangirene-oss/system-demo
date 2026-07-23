@@ -1,0 +1,3341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>营销活动管理系统｜B/C 端统一交互原型</title>
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --panel: #ffffff;
+      --line: #e6edf7;
+      --text: #1f2b46;
+      --muted: #7f8ba3;
+      --primary: #2f6bff;
+      --primary-soft: #eef4ff;
+      --success: #1ea970;
+      --warn: #f0b441;
+      --danger: #e86f6f;
+      --sidebar-top: #0a2d6d;
+      --sidebar-bottom: #06153f;
+      --radius: 10px;
+      --shadow: 0 8px 24px rgba(27, 54, 117, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 216px 1fr;
+    }
+
+    .sidebar {
+      background: linear-gradient(180deg, var(--sidebar-top) 0%, #08245c 35%, var(--sidebar-bottom) 100%);
+      color: #dbe7ff;
+      padding: 16px 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 8px 14px;
+      border-bottom: 1px solid rgba(160, 190, 255, 0.12);
+      margin-bottom: 12px;
+    }
+
+    .brand-logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #f88f8f, #f7ab8f);
+      box-shadow: 0 4px 10px rgba(255, 172, 148, 0.35);
+    }
+
+    .brand-title {
+      font-size: 20px;
+      line-height: 1.2;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: #8fb2fb;
+      margin-top: 3px;
+    }
+
+    .menu-section {
+      margin-top: 12px;
+    }
+
+    .menu-group {
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(70, 123, 243, 0.2);
+      border: 1px solid rgba(138, 174, 255, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      font-weight: 700;
+      color: #e5efff;
+    }
+
+    .menu-group-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #63a0ff;
+      box-shadow: 0 0 8px rgba(117, 173, 255, 0.8);
+    }
+
+    .menu-list {
+      list-style: none;
+      margin: 8px 0 2px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .menu-item {
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      color: #c7d9ff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 12px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      transition: all 0.16s ease;
+      position: relative;
+    }
+
+    .menu-item:hover {
+      background: rgba(74, 124, 241, 0.2);
+      border-color: rgba(146, 180, 255, 0.2);
+      color: #ffffff;
+    }
+
+    .menu-item.active {
+      background: rgba(52, 116, 255, 0.34);
+      border-color: rgba(156, 187, 255, 0.35);
+      color: #ffffff;
+      box-shadow: inset 0 0 0 1px rgba(170, 197, 255, 0.2);
+    }
+
+    .menu-bullet {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      border: 1px solid rgba(149, 181, 255, 0.36);
+      background: rgba(26, 59, 131, 0.45);
+      flex: 0 0 auto;
+    }
+
+    .menu-item.active .menu-bullet {
+      background: linear-gradient(180deg, #4f93ff, #2f6bff);
+      border-color: rgba(181, 209, 255, 0.6);
+    }
+
+    .menu-tag {
+      margin-left: auto;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid #826426;
+      color: #ffcf6d;
+      background: rgba(105, 75, 21, 0.42);
+    }
+
+    .main {
+      display: grid;
+      grid-template-rows: 52px 1fr;
+      min-width: 0;
+    }
+
+    .topbar {
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0 14px;
+      gap: 14px;
+      color: #6f7f9a;
+      font-size: 13px;
+      position: relative;
+    }
+
+    .topbar-btn {
+      border: 0;
+      background: transparent;
+      color: #7587a5;
+      cursor: pointer;
+      font-size: 15px;
+      line-height: 1;
+      padding: 0;
+    }
+
+    .notify-btn {
+      position: relative;
+      border: 1px solid #d8e2f1;
+      background: #fff;
+      color: #486089;
+      border-radius: 9px;
+      height: 34px;
+      padding: 0 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .notify-count {
+      position: absolute;
+      right: -6px;
+      top: -7px;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #ff4e4e;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5px;
+      border: 2px solid #fff;
+    }
+
+    .notify-panel {
+      position: absolute;
+      right: 126px;
+      top: 46px;
+      width: 430px;
+      max-height: 480px;
+      overflow: auto;
+      border: 1px solid #d9e4f6;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 12px 30px rgba(11, 27, 61, 0.18);
+      display: none;
+      z-index: 35;
+      padding: 10px;
+    }
+
+    .notify-panel.show { display: block; }
+
+    .notify-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 800;
+      color: #253a63;
+      padding: 4px 4px 10px;
+      border-bottom: 1px solid #ebf1fa;
+      margin-bottom: 8px;
+    }
+
+    .notify-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .notify-item {
+      border: 1px solid #e5ecf8;
+      border-radius: 10px;
+      padding: 10px;
+      background: #fff;
+    }
+
+    .notify-item.unread {
+      border-color: #cadcff;
+      background: #f6f9ff;
+    }
+
+    .notify-item h4 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      color: #20365f;
+    }
+
+    .notify-item p {
+      margin: 0;
+      font-size: 12px;
+      color: #5f7499;
+      line-height: 1.45;
+    }
+
+    .notify-meta {
+      margin-top: 7px;
+      display: flex;
+      justify-content: space-between;
+      color: #8094b8;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .open-btn {
+      border: 1px solid #e2e8f5;
+      border-radius: 10px;
+      background: #fff;
+      color: #2e3e5e;
+      font-weight: 700;
+      font-size: 14px;
+      height: 34px;
+      padding: 0 14px;
+      cursor: pointer;
+    }
+
+    .work {
+      padding: 14px 18px 18px;
+      overflow: auto;
+    }
+
+    .crumb {
+      font-size: 13px;
+      color: #8da0c1;
+      margin-bottom: 2px;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 26px;
+      line-height: 1.2;
+      letter-spacing: 0;
+      color: #16294d;
+    }
+
+    .page-sub {
+      margin: 8px 0 14px;
+      color: #607192;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .right-actions {
+      margin-left: auto;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .head-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .info-strip {
+      border: 1px solid #d7e5ff;
+      background: #f6faff;
+      color: #3f67a8;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .panel {
+      padding: 12px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+
+    .input,
+    .select,
+    .date,
+    .btn,
+    .link-btn,
+    .mini-btn {
+      height: 38px;
+      border-radius: 9px;
+      border: 1px solid #d8e2f1;
+      background: #fff;
+      color: #314468;
+      font-size: 14px;
+      padding: 0 12px;
+    }
+
+    .input,
+    .date { min-width: 160px; }
+
+    .select { min-width: 110px; }
+
+    .btn {
+      cursor: pointer;
+      font-weight: 700;
+      background: #fff;
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn.green {
+      background: #2fae72;
+      border-color: #2fae72;
+      color: #fff;
+    }
+
+    .btn.ghost {
+      background: #fff;
+      border-color: #e0e7f5;
+      color: #486089;
+    }
+
+    .btn.small {
+      height: 34px;
+      font-size: 13px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    thead th {
+      text-align: left;
+      color: #6980a8;
+      font-weight: 700;
+      border-bottom: 1px solid #ecf1f8;
+      padding: 10px 10px;
+      white-space: nowrap;
+    }
+
+    tbody td {
+      border-bottom: 1px solid #f0f4fa;
+      padding: 10px;
+      color: #263756;
+      vertical-align: top;
+      line-height: 1.35;
+    }
+
+    tbody tr:last-child td { border-bottom: 0; }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      height: 22px;
+      padding: 0 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .s-draft { background: #e9eef6; color: #62708d; }
+    .s-warn { background: #fff5dc; color: #b9861f; }
+    .s-danger { background: #ffe9e9; color: #cf4d4d; }
+    .s-success { background: #e7f8ef; color: #228f60; }
+    .s-blue { background: #eaf2ff; color: #2f6bff; }
+
+    .link-btn,
+    .mini-btn {
+      border-radius: 8px;
+      height: 32px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      background: #fff;
+      color: #315188;
+      border: 1px solid #dbe6f7;
+      padding: 0 10px;
+    }
+
+    .mini-btn.blue {
+      background: #2f6bff;
+      border-color: #2f6bff;
+      color: #fff;
+    }
+
+    .mini-btn.gray {
+      background: #f6f8fc;
+      color: #5f7398;
+    }
+
+    .op-stack {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .op-inline {
+      display: inline-flex;
+      gap: 8px;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+    }
+
+    .status-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(120px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .metric {
+      border: 1px solid #e4ebf7;
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #fff;
+    }
+
+    .metric label {
+      display: block;
+      color: #7e90af;
+      font-size: 12px;
+      margin-bottom: 5px;
+      font-weight: 700;
+    }
+
+    .metric .num {
+      font-size: 28px;
+      font-weight: 800;
+      color: #1e3158;
+      line-height: 1.1;
+    }
+
+    .chip-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid #dce6f5;
+      background: #fff;
+      color: #4d6188;
+      padding: 0 10px;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .chip.active {
+      background: #eff4ff;
+      border-color: #cadcff;
+      color: #2f6bff;
+    }
+
+    .activity-tabs {
+      display: flex;
+      gap: 0;
+      border-bottom: 1px solid #e3ebf7;
+      margin: 4px 0 14px;
+    }
+
+    .activity-tab {
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      height: 40px;
+      padding: 0 16px;
+      color: #7183a2;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .activity-tab.active {
+      color: #2f6bff;
+      border-bottom-color: #2f6bff;
+    }
+
+    .progress {
+      width: 110px;
+      height: 8px;
+      border-radius: 999px;
+      background: #edf1f8;
+      overflow: hidden;
+      margin-top: 5px;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      background: #4f7dff;
+    }
+
+    .flow-tags {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-top: 4px;
+      flex-wrap: wrap;
+    }
+
+    .flow-tag {
+      height: 22px;
+      border-radius: 999px;
+      border: 1px solid #dbe6f8;
+      background: #f7faff;
+      color: #4f6591;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 8px;
+    }
+
+    .flow-tag.path2 {
+      border-color: #ffe0b0;
+      background: #fff7e8;
+      color: #c07a12;
+    }
+
+    .owner-line {
+      margin-top: 4px;
+      color: #6a7ea2;
+      font-size: 12px;
+      line-height: 1.45;
+      font-weight: 700;
+    }
+
+    .mini-btn[disabled],
+    .btn[disabled] {
+      cursor: not-allowed;
+      background: #f2f5fb;
+      color: #9aaccc;
+      border-color: #dfe8f5;
+    }
+
+    .node-lock-tip {
+      margin-top: 6px;
+      font-size: 12px;
+      color: #8598bb;
+      line-height: 1.4;
+      font-weight: 700;
+    }
+
+    .guide {
+      border: 1px solid #d8e8ff;
+      background: #f7fbff;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      color: #2d4e85;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .guide p { margin: 3px 0; }
+
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 20, 46, 0.42);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+      padding: 14px;
+    }
+
+    .modal {
+      width: min(920px, 100%);
+      border-radius: 14px;
+      background: #fff;
+      border: 1px solid #d9e4f6;
+      box-shadow: 0 18px 40px rgba(11, 27, 61, 0.26);
+      padding: 16px 16px 12px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 22px;
+      color: #172b52;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .field label {
+      font-size: 13px;
+      color: #6a7c9d;
+      margin-bottom: 4px;
+      display: block;
+      font-weight: 700;
+    }
+
+    .field input {
+      width: 100%;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid #d6e2f2;
+      padding: 0 10px;
+      color: #32486f;
+      font-size: 14px;
+    }
+
+    .check-grid {
+      margin-top: 8px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .check-card {
+      border: 1px solid #deebfb;
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+    }
+
+    .check-card.fixed {
+      background: #f4f6fa;
+      border-color: #d7deea;
+    }
+
+    .check-card.fixed strong {
+      color: #5f6e89;
+    }
+
+    .check-card em {
+      display: block;
+      color: #7789a9;
+      font-size: 12px;
+      margin-top: 2px;
+      font-style: normal;
+      font-weight: 700;
+    }
+
+    .module-preview {
+      margin-top: 10px;
+      border: 1px solid #e0e8f6;
+      border-radius: 10px;
+      background: #fafcff;
+      padding: 10px;
+    }
+
+    .module-preview h4 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      color: #2b436d;
+    }
+
+    .module-preview-list {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .module-pill {
+      border: 1px solid #d6e2f6;
+      background: #fff;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      color: #4c6188;
+      font-weight: 700;
+    }
+
+    .recon-owners {
+      margin-top: 10px;
+      display: none;
+    }
+
+    .recon-owners.show {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .modal-foot {
+      margin-top: 12px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .detail-banner {
+      border-radius: 12px;
+      background: linear-gradient(135deg, #3383ff 0%, #6f5cff 100%);
+      color: #fff;
+      padding: 16px;
+      margin-bottom: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .detail-banner::after {
+      content: "";
+      position: absolute;
+      right: -70px;
+      top: -50px;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .detail-kv {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(120px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .detail-kv div label {
+      font-size: 12px;
+      opacity: 0.9;
+      display: block;
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .detail-kv div span {
+      font-size: 20px;
+      line-height: 1.2;
+      font-weight: 800;
+    }
+
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stage-card {
+      border: 1px solid #e3ebf9;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .stage-head {
+      height: 44px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .stage-head small {
+      font-size: 13px;
+      border-radius: 999px;
+      padding: 2px 8px;
+      background: rgba(255, 255, 255, 0.2);
+      font-weight: 700;
+    }
+
+    .stage-green { background: linear-gradient(135deg, #10b178, #14a166); }
+    .stage-blue { background: linear-gradient(135deg, #2f7eff, #2a63f7); }
+    .stage-purple { background: linear-gradient(135deg, #8d5bff, #6b40f1); }
+
+    .stage-body {
+      padding: 10px;
+      color: #2f446e;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .lite-card {
+      border: 1px solid #e9eff8;
+      border-radius: 9px;
+      padding: 8px;
+      margin-top: 8px;
+      background: #fff;
+    }
+
+    .warn-box {
+      border: 1px solid #ffd891;
+      background: #fff8e9;
+      color: #ae7a1f;
+      border-radius: 8px;
+      padding: 8px;
+      font-weight: 700;
+      margin: 8px 0;
+    }
+
+    /* 对账五节点详情页 */
+    .rc-steps { display: flex; align-items: flex-start; justify-content: space-between; position: relative; padding: 0 24px; }
+    .rc-line { position: absolute; top: 19px; left: 64px; right: 64px; height: 3px; background: #e2e8f4; z-index: 0; border-radius: 2px; }
+    .rc-line-fill { height: 100%; background: #4f76ff; border-radius: 2px; transition: width .4s ease; }
+    .rc-step { display: flex; flex-direction: column; align-items: center; position: relative; z-index: 1; flex: 1; }
+    .rc-circle { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; margin-bottom: 8px; background: #eef1f7; color: #93a1bd; border: 2px solid #e2e8f4; }
+    .rc-step.completed .rc-circle { background: #4f76ff; color: #fff; border-color: #4f76ff; }
+    .rc-step.active .rc-circle { background: #fff; color: #4f76ff; border: 3px solid #4f76ff; box-shadow: 0 0 0 4px rgba(79,118,255,.15); }
+    .rc-label { font-size: 13px; color: #93a1bd; text-align: center; }
+    .rc-step.completed .rc-label { color: #4f76ff; font-weight: 600; }
+    .rc-step.active .rc-label { color: #4f76ff; font-weight: 700; }
+
+    .nodes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 16px; }
+    .node-card { background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f4; box-shadow: 0 1px 3px rgba(20,39,73,.06); }
+    .node-card.completed { border-color: #a5e6c4; }
+    .node-card.active { border-color: #4f76ff; box-shadow: 0 0 0 2px rgba(79,118,255,.12); }
+    .node-card.pending { opacity: .72; }
+    .node-card-header { padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; }
+    .node-card.completed .node-card-header { background: linear-gradient(135deg,#ecfdf5,#d7f5e6); }
+    .node-card.active .node-card-header { background: linear-gradient(135deg,#eef3ff,#dbe6ff); }
+    .node-card.pending .node-card-header { background: #f6f8fc; }
+    .node-card-title { font-size: 14px; font-weight: 700; color: #142749; display: flex; align-items: center; gap: 8px; }
+    .node-card-title .num { width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; background: #cfd8ea; color: #fff; }
+    .node-card.completed .node-card-title .num { background: #16a34a; }
+    .node-card.active .node-card-title .num { background: #4f76ff; }
+    .rc-owner { font-size: 12px; font-weight: 500; color: #7183a2; margin-left: 4px; }
+    .node-card-status { font-size: 12px; padding: 3px 10px; border-radius: 10px; background: #eef1f7; color: #93a1bd; }
+    .node-card.completed .node-card-status { background: #dcfce7; color: #166534; }
+    .node-card.active .node-card-status { background: #dbe6ff; color: #1e40af; }
+    .node-card-body { padding: 16px 18px; }
+    .node-field { margin-bottom: 12px; }
+    .node-field:last-child { margin-bottom: 0; }
+    .node-field-label { font-size: 12px; color: #7183a2; margin-bottom: 4px; }
+    .node-field-label .req { color: #ef4444; margin-right: 2px; }
+    .node-field-value { font-size: 13px; color: #142749; padding: 8px 12px; background: #f6f8fc; border-radius: 6px; border: 1px solid #e6ebf5; word-break: break-all; }
+    .node-field-value.success { background: #f0fdf4; border-color: #a5e6c4; color: #166534; font-weight: 600; }
+    .node-field-value.muted { color: #93a1bd; text-align: center; }
+    .node-card-footer { padding: 12px 18px; border-top: 1px solid #f0f3f9; display: flex; justify-content: flex-end; }
+    .rc-radio { display: flex; align-items: center; gap: 5px; font-size: 13px; cursor: pointer; color: #142749; }
+    .node-tag { display: inline-block; padding: 2px 10px; border-radius: 6px; font-size: 12px; background: #eef3ff; color: #4f76ff; font-weight: 600; }
+
+    .bottom-metrics {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .bottom-metrics .metric { padding: 10px; }
+
+    .bottom-metrics .metric .num {
+      font-size: 26px;
+      line-height: 1.1;
+      color: #4f76ff;
+    }
+
+    .inline-actions {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      margin-left: 10px;
+    }
+
+    .tiny-link {
+      color: #2f6bff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 0;
+      background: transparent;
+      padding: 0;
+    }
+
+    .toast {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      background: rgba(22, 37, 68, 0.95);
+      color: #fff;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 13px;
+      box-shadow: 0 12px 26px rgba(10, 20, 40, 0.35);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 60;
+      max-width: 340px;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .config-shell {
+      position: relative;
+      min-height: 620px;
+      border: 1px solid #dfe8f7;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #f2f5fb;
+    }
+
+    .config-shell::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(8, 18, 38, 0.38);
+    }
+
+    .config-modal {
+      position: relative;
+      z-index: 1;
+      width: min(960px, calc(100% - 48px));
+      margin: 38px auto;
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid #e2e9f7;
+      box-shadow: 0 20px 40px rgba(9, 28, 62, 0.2);
+      padding: 18px;
+    }
+
+    .config-modal h3 {
+      margin: 0 0 12px;
+      font-size: 22px;
+      color: #1c2f54;
+    }
+
+    .config-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .config-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 1280px) {
+      .metric-grid { grid-template-columns: repeat(3, minmax(120px, 1fr)); }
+      .stage-grid { grid-template-columns: 1fr; }
+      .bottom-metrics { grid-template-columns: repeat(2, 1fr); }
+      .page-title { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo"></div>
+        <div>
+          <div class="brand-title">营销活动管理系统</div>
+          <div class="brand-sub">项目与活动统一运营台</div>
+        </div>
+      </div>
+      <div id="menuMount"></div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="topbar-btn" data-action="top-share">⤴</button>
+        <button class="topbar-btn" data-action="top-download">⇩</button>
+        <button class="topbar-btn" data-action="top-help">◔</button>
+        <button class="notify-btn" data-action="top-notify">待办中心<span class="notify-count" id="notifyCount">0</span></button>
+        <button class="open-btn" data-action="top-open">打开 WorkBuddy</button>
+
+        <aside class="notify-panel" id="notifyPanel">
+          <div class="notify-head">
+            <span>待办中心</span>
+            <button class="tiny-link" data-action="notify-read-all">全部已读</button>
+          </div>
+          <div class="chip-row" style="margin:0 4px 8px;">
+            <button class="chip active" id="taskTabTodo" data-action="task-center-tab" data-tab="todo">待办任务</button>
+            <button class="chip" id="taskTabNotice" data-action="task-center-tab" data-tab="notice">通知消息</button>
+          </div>
+          <div class="notify-list" id="notifyList"></div>
+        </aside>
+      </header>
+      <main class="work" id="viewMount"></main>
+    </div>
+  </div>
+
+  <div class="modal-mask" id="activityModalMask">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>新建活动</h3>
+        <button class="btn ghost small" data-action="close-activity-modal">关闭</button>
+      </div>
+      <div class="info-strip" style="margin-bottom:14px;">业务产品填写活动基础信息后，系统进入“活动草稿”，并通知风控产品配置风控ID。</div>
+      <div class="form-grid">
+        <div class="field">
+          <label>活动名称</label>
+          <input id="activityName" value="例如：暑期拉新激励活动" />
+        </div>
+        <div class="field">
+          <label>立项ID</label>
+          <input id="projectId" value="PROJ-202607-004" />
+        </div>
+        <div class="field">
+          <label>产品负责人</label>
+          <input id="ownerPm" value="产品-Daisy" />
+        </div>
+        <div class="field">
+          <label>券活动ID</label>
+          <select id="couponId">
+            <option value="COUPON-104">COUPON-104｜暑期拉新券</option>
+            <option value="COUPON-105">COUPON-105｜新客首单券</option>
+            <option value="COUPON-106">COUPON-106｜大促满减券</option>
+          </select>
+        </div>
+        <div class="field" style="grid-column:1 / -1;">
+          <label>活动 PRD 文档链接（企微文档）</label>
+          <input id="prdDocUrl" type="url" placeholder="粘贴企微文档链接，如 https://doc.weixin.qq.com/..." />
+          <div class="node-lock-tip">填写企业微信文档链接，后续风控产品和数据产品可在活动信息中点击查看。</div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn primary" data-action="create-activity">创建活动</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const menus = [
+      {
+        group: "B端项目",
+        items: [
+          { id: "b-project", label: "立项信息提交" },
+          { id: "b-demand", label: "计算需求提报" },
+          { id: "b-recon", label: "对账任务管理" }
+        ]
+      },
+      {
+        group: "C端项目",
+        items: [
+          { id: "c-activity", label: "活动管理" },
+          { id: "c-biz", label: "活动业务配置" },
+          { id: "c-risk", label: "活动风控配置" },
+          { id: "c-recon", label: "对账任务管理" }
+        ]
+      }
+    ];
+
+    const bDemandRows = [
+      { id: 97, target: "用户", type: "续期（有修改）", bizId: "30637", name: "【26年Q3】商品评价内容现金激励", budget: "现金（B2C）", taskId: "T178278468346000", taskName: "商品评价内容现金激励", start: "2026-07-06", action: "填写对账排期" },
+      { id: 96, target: "商家", type: "新增", bizId: "30659", name: "康巴臻遥日减佣", budget: "技术服务费", taskId: "T1783432099340005", taskName: "康巴臻遥日减佣", start: "2026-07-24", action: "需求评审" },
+      { id: 93, target: "商家", type: "新增", bizId: "30650", name: "曼妮芬超品日减佣", budget: "技术服务费", taskId: "T1783318229183002", taskName: "曼妮芬超品日减佣", start: "2026-07-11", action: "填写对账排期" },
+      { id: 88, target: "商家", type: "新增", bizId: "30649", name: "百丽品牌好友日活动", budget: "技术服务费", taskId: "T1783165736251002", taskName: "百丽品牌好友日活动", start: "2026-07-17", action: "他人需求" },
+      { id: 87, target: "商家", type: "新增", bizId: "30648", name: "百丽微信小店品牌活动", budget: "电脑成长卡", taskId: "T1783160461148006", taskName: "百丽品牌好友日活动", start: "2026-07-14", action: "他人需求" },
+      { id: 74, target: "商家", type: "新增", bizId: "30608", name: "ANTA品牌好友日减佣", budget: "技术服务费", taskId: "T1781750677345005", taskName: "ANTA品牌好友日减佣", start: "2026-07-22", action: "填写对账排期" },
+      { id: 29, target: "商家达人", type: "新增", bizId: "30449", name: "芬季季活动后激励", budget: "电脑成长卡", taskId: "T1776176471240024", taskName: "芬季季活动后激励", start: "2026-04-17", action: "需求评审" },
+      { id: 11, target: "商家达人", type: "—", bizId: "30470", name: "新一空间美学焕新季", budget: "电脑成长卡", taskId: "T177676885895021", taskName: "家装建材行业激励", start: "2026-04-20", action: "评审通过" }
+    ];
+
+    const state = {
+      route: "b-project",
+      bDemandFilter: {
+        target: "全部",
+        keyword: "",
+        resource: "全部"
+      },
+      notifyPanelOpen: false,
+      taskCenterTab: "todo",
+      notifications: [
+        {
+          id: "seed-1",
+          title: "节点待处理提醒",
+          content: "活动《暑期拉新激励活动》待配置风控ID，请风控产品处理。",
+          to: "风控产品-李同学", 
+          time: "刚刚",
+          unread: true
+        }
+      ],
+      activeActivityId: "",
+      activityViewTab: "draft",
+      activityFilter: "all",
+      activeActivityMode: "riskConfig", 
+      cActivities: [
+        {
+          id: "ACT-2607-001", couponId: "COUPON-101", projectId: "PROJ-202607-001", name: "暑期拉新激励活动",
+          needRecon: false, needCircle: false, businessFilled: false, creationCompleted: false, configStarted: false,
+          riskStage: "threshold", reconStage: "disabled",
+          owners: { pm: "产品-Alice", data: "策略产品-王同学", risk: "风控产品-李同学", reconData: "数据-王同学", reconRisk: "风控-李同学" },
+          nodes: { create: true, biz: false, recon: false, risk: false, riskConfig: false, circle: false, online: false }
+        },
+        {
+          id: "ACT-2607-002", couponId: "COUPON-102", projectId: "PROJ-202607-002", name: "支付管力码活动",
+          needRecon: false, needCircle: false, businessFilled: false, creationCompleted: false, configStarted: false,
+          riskStage: "threshold", reconStage: "disabled", riskId: "risk_act_2607_002",
+          owners: { pm: "产品-Bob", data: "策略产品-赵同学", risk: "风控产品-陈同学", reconData: "数据-赵同学", reconRisk: "风控-陈同学" },
+          nodes: { create: true, biz: false, recon: false, risk: true, riskConfig: false, circle: false, online: false }
+        },
+        {
+          id: "ACT-2607-003", couponId: "COUPON-103", projectId: "PROJ-202607-003", name: "新客首单活动",
+          needRecon: true, needCircle: false, businessFilled: true, creationCompleted: false, configStarted: false,
+          riskStage: "threshold", reconStage: "request", riskId: "risk_act_2607_003",
+          reconDetail: {
+            crowdRule: "新注册 30 天内用户 & 首单未支付 & 近 7 天有加购行为",
+            demandTime: "2026-07-08 14:20",
+            riskConfirm: { result: "", opinion: "", person: "", wecomId: "", time: "" },
+            schedule: { date: "", person: "", time: "" },
+            compute: { taskId: "", tableName: "", count: "", time: "" },
+            dataCheck: { result: "", opinion: "", person: "", time: "" }
+          },
+          businessItems: [
+            { name: "新客首单-App端业务", id: "biz-2607-003-01", play: "新客拉新激励", pool: "暑期拉新补贴品池", userType: "新注册用户" },
+            { name: "新客首单-小程序业务", id: "biz-2607-003-02", play: "首单立减激励", pool: "首单补贴品池", userType: "新注册用户" }
+          ],
+          owners: { pm: "产品-Cindy", data: "策略产品-孙同学", risk: "风控产品-周同学", reconData: "数据-孙同学", reconDataWecomId: "sun_data_021", reconRisk: "风控-周同学" },
+          nodes: { create: true, biz: false, recon: false, risk: true, riskConfig: false, circle: false, online: false }
+        },
+        {
+          id: "ACT-2607-004", couponId: "COUPON-104", projectId: "PROJ-202607-004", name: "大促满减激励活动",
+          needRecon: true, needCircle: false, businessFilled: true, creationCompleted: true, configStarted: true,
+          riskStage: "threshold", reconStage: "riskConfirm", riskId: "risk_act_2607_004",
+          reconDetail: {
+            crowdRule: "近 30 天下单 1-6 单 & 大促主会场访问 & GMV 达标用户",
+            demandTime: "2026-07-06 10:35",
+            riskConfirm: { result: "", opinion: "", person: "", wecomId: "", time: "" },
+            schedule: { date: "", person: "", time: "" },
+            compute: { taskId: "", tableName: "", count: "", time: "" },
+            dataCheck: { result: "", opinion: "", person: "", time: "" }
+          },
+          businessItems: [
+            { name: "大促满减-主会场业务", id: "biz-2607-004-01", play: "满减激励", pool: "大促满减补贴品池", userType: "全量活跃用户" }
+          ],
+          owners: { pm: "产品-Daisy", data: "策略产品-钱同学", risk: "风控产品-吴同学", reconData: "数据-钱同学", reconDataWecomId: "qian_data_018", reconRisk: "风控-吴同学" },
+          nodes: { create: true, biz: true, recon: false, risk: true, riskConfig: false, circle: false, online: false }
+        },
+        {
+          id: "ACT-2607-005", couponId: "COUPON-105", projectId: "PROJ-202607-005", name: "新人首购福利活动",
+          needRecon: true, needCircle: false, businessFilled: true, creationCompleted: true, configStarted: true,
+          riskStage: "threshold", reconStage: "dataCheck", riskId: "risk_act_2607_005",
+          reconDetail: {
+            crowdRule: "新人首购 & 近 15 天活跃 & 补贴品池命中用户",
+            demandTime: "2026-07-02 09:12",
+            riskConfirm: { result: "pass", opinion: "人群包规则清晰，可进入排期阶段", person: "风控-郑同学", wecomId: "zheng_risk_003", time: "2026-07-03 10:30" },
+            schedule: { date: "2026-07-18", person: "风控开发-张同学", time: "2026-07-04 14:00" },
+            compute: { taskId: "TASK20260710005", tableName: "wsg_ecommerce_ops.t_dws_wxec_crowd_pkg_newuser_df", count: "预估约 1,860,000 人", time: "2026-07-16 09:30" },
+            dataCheck: { result: "", opinion: "", person: "", time: "" }
+          },
+          businessItems: [
+            { name: "新人首购-福利业务", id: "biz-2607-005-01", play: "新客拉新激励", pool: "新人首购补贴品池", userType: "新注册用户" }
+          ],
+          owners: { pm: "产品-Eric", data: "策略产品-孙同学", risk: "风控产品-郑同学", reconData: "数据-孙同学", reconDataWecomId: "sun_data_021", reconRisk: "风控-郑同学" },
+          nodes: { create: true, biz: true, recon: false, risk: true, riskConfig: false, circle: false, online: false }
+        },
+        {
+          id: "ACT-2607-006", couponId: "COUPON-106", projectId: "PROJ-202607-006", name: "会员复购激励活动",
+          needRecon: false, needCircle: false, businessFilled: true, creationCompleted: true, configStarted: true,
+          riskStage: "points", reconStage: "disabled", riskId: "risk_act_2607_006",
+          businessItems: [
+            { name: "会员复购-复购业务", id: "biz-2607-006-01", play: "复购激励", pool: "会员复购补贴品池", userType: "老会员用户" }
+          ],
+          owners: { pm: "产品-Fiona", data: "策略产品-周同学", risk: "风控产品-何同学", reconData: "数据-周同学", reconRisk: "风控-何同学" },
+          nodes: { create: true, biz: true, recon: false, risk: true, riskConfig: false, circle: false, online: false }
+        },
+        {
+          id: "ACT-2607-007", couponId: "COUPON-107", projectId: "PROJ-202607-007", name: "品牌会员回馈活动",
+          needRecon: false, needCircle: false, businessFilled: true, creationCompleted: true, configStarted: true,
+          riskStage: "done", reconStage: "disabled", riskId: "risk_act_2607_007",
+          businessItems: [
+            { name: "品牌会员-回馈业务A", id: "biz-2607-007-01", play: "会员回馈激励", pool: "品牌会员补贴品池", userType: "品牌会员" },
+            { name: "品牌会员-回馈业务B", id: "biz-2607-007-02", play: "积分兑换激励", pool: "积分兑换补贴品池", userType: "品牌会员" }
+          ],
+          owners: { pm: "产品-Gary", data: "策略产品-冯同学", risk: "风控产品-马同学", reconData: "数据-冯同学", reconRisk: "风控-马同学" },
+          nodes: { create: true, biz: true, recon: false, risk: true, riskConfig: true, circle: false, online: false }
+        }
+      ]
+    };
+
+    let notificationSeq = 100;
+
+    const menuMount = document.getElementById("menuMount");
+    const viewMount = document.getElementById("viewMount");
+    const toastEl = document.getElementById("toast");
+    const activityModalMask = document.getElementById("activityModalMask");
+    const notifyPanel = document.getElementById("notifyPanel");
+    const notifyList = document.getElementById("notifyList");
+    const notifyCount = document.getElementById("notifyCount");
+
+    function renderMenu() {
+      menuMount.innerHTML = menus.map(section => {
+        const list = section.items.map(item => {
+          const active = state.route === item.id ? "active" : "";
+          return `<li class="menu-item ${active}" data-nav="${item.id}">
+              <span class="menu-bullet"></span>
+              <span>${item.label}</span>
+              ${item.tag ? `<span class="menu-tag">${item.tag}</span>` : ""}
+            </li>`;
+        }).join("");
+
+        return `<section class="menu-section">
+            <div class="menu-group"><span>${section.group}</span><span class="menu-group-dot"></span></div>
+            <ul class="menu-list">${list}</ul>
+          </section>`;
+      }).join("");
+    }
+
+    function button(text, cls = "btn") {
+      return `<button class="${cls}">${text}</button>`;
+    }
+
+    function getActivityById(activityId) {
+      return state.cActivities.find(item => item.id === activityId);
+    }
+
+    const riskStageMap = {
+      threshold: { text: "待策略确认风控点位", next: "budget" },
+      points: { text: "待策略确认风控点位", next: "budget" },
+      budget: { text: "待产品填写活动预算", next: "riskConfirm" },
+      check: { text: "待风控产品确认并配置", next: "done" },
+      riskConfirm: { text: "待风控产品确认并配置", next: "done" },
+      done: { text: "已完成", next: "done" }
+    };
+
+    const reconStageMap = {
+      request: { text: "待数据提需", next: "riskConfirm" },
+      riskConfirm: { text: "待风控确认", next: "devSchedule" },
+      devSchedule: { text: "待风控开发排期", next: "devCompute" },
+      devCompute: { text: "待风控开发计算", next: "dataCheck" },
+      dataCheck: { text: "待数据核对结果", next: "done" },
+      schedule: { text: "待风控开发排期", next: "devCompute" },
+      check: { text: "待数据核对结果", next: "done" },
+      done: { text: "已完成", next: "done" }
+    };
+
+    function canEnterNode(activity, node) {
+      if (node === "risk") return activity.nodes.create && !activity.nodes.risk;
+      if (node === "biz") return activity.nodes.risk && !activity.businessFilled;
+      if (node === "bizReview") return activity.nodes.risk && activity.businessFilled && !activity.nodes.biz;
+      if (node === "startConfig") return activity.creationCompleted && !activity.configStarted;
+      if (node === "recon") return activity.configStarted && activity.needRecon && !activity.nodes.recon;
+      if (node === "riskConfig") return activity.configStarted && activity.nodes.biz && (!activity.needRecon || activity.nodes.recon) && !activity.nodes.riskConfig;
+      if (node === "circle") return activity.needCircle && activity.nodes.riskConfig && !activity.nodes.circle;
+      return false;
+    }
+
+    function getNodeBlockReason(activity, node) {
+      if (node === "risk" && !activity.nodes.create) return "需先创建活动";
+      if (node === "biz" && !activity.nodes.risk) return "需先创建风控ID";
+      if (node === "bizReview" && !activity.businessFilled) return "需先填写业务信息";
+      if (node === "startConfig" && !activity.creationCompleted) return "需先完成创建活动部分";
+      if (node === "recon" && !activity.configStarted) return "需先开启活动配置";
+      if (node === "recon" && !activity.needRecon) return "该活动不需要对账";
+      if (node === "riskConfig" && !activity.configStarted) return "需先开启活动配置";
+      if (node === "riskConfig" && activity.needRecon && !activity.nodes.recon) return "需先完成对账";
+      if (node === "circle" && !activity.needCircle) return "该活动未启用圈品";
+      return "当前节点尚未满足进入条件";
+    }
+
+    function calcProgress(activity) {
+      const total = 3 + Number(activity.needRecon) + Number(activity.needCircle);
+      const done = Number(activity.nodes.risk) + Number(activity.nodes.biz) + Number(activity.nodes.riskConfig) + (activity.needRecon ? Number(activity.nodes.recon) : 0) + (activity.needCircle ? Number(activity.nodes.circle) : 0);
+      const percent = Math.round((done / total) * 100);
+      return { done, total, percent };
+    }
+
+    function nodeConfigStatus(activity, node) {
+      if (node === "risk") return activity.nodes.risk ? { cls: "s-success", text: "已配置风控ID" } : { cls: "s-warn", text: "待配置风控ID" };
+      if (node === "biz") {
+        if (activity.nodes.biz) return { cls: "s-success", text: "已确认业务信息" };
+        return activity.businessFilled ? { cls: "s-blue", text: "待风控确认创建" } : { cls: "s-warn", text: "待填写业务信息" };
+      }
+      if (node === "recon") {
+        if (!activity.needRecon) return { cls: "s-draft", text: "未启用" };
+        if (!activity.configStarted) return { cls: "s-draft", text: "未开始" };
+        return activity.nodes.recon ? { cls: "s-success", text: "已完成对账" } : { cls: "s-warn", text: reconStageMap[activity.reconStage || "request"].text };
+      }
+      if (node === "riskConfig") {
+        if (!activity.configStarted) return { cls: "s-draft", text: "未开始" };
+        return activity.nodes.riskConfig ? { cls: "s-success", text: "已完成风控" } : { cls: "s-warn", text: riskStageMap[activity.riskStage || "threshold"].text };
+      }
+      if (node === "circle") {
+        if (!activity.needCircle) return { cls: "s-draft", text: "未启用" };
+        return activity.nodes.circle ? { cls: "s-success", text: "已完成圈品" } : { cls: "s-warn", text: "待圈品" };
+      }
+      return { cls: "s-draft", text: "-" };
+    }
+
+    function getActivityMainStatus(activity) {
+      if (!activity.nodes.risk) return { cls: "s-warn", text: "待配置风控ID" };
+      if (!activity.businessFilled) return { cls: "s-warn", text: "待填写业务信息" };
+      if (!activity.nodes.biz) return { cls: "s-blue", text: "待风控确认创建" };
+      if (!activity.configStarted) return activity.needRecon ? { cls: "s-warn", text: "待对账" } : { cls: "s-warn", text: "待配置风控" };
+      if (activity.needRecon && !activity.nodes.recon) return { cls: "s-blue", text: "对账中" };
+      if (!activity.nodes.riskConfig) return { cls: "s-blue", text: "风控配置中" };
+      return { cls: "s-success", text: "已完成" };
+    }
+
+    function getCurrentTodo(activity) {
+      if (!activity.nodes.risk) return { text: "待配置风控ID", owner: activity.owners.risk };
+      if (!activity.businessFilled) return { text: "待填写业务信息", owner: activity.owners.data };
+      if (!activity.nodes.biz) return { text: "待风控确认创建", owner: activity.owners.risk };
+      if (!activity.configStarted) return { text: "开启活动配置", owner: activity.owners.pm };
+      if (activity.needRecon && !activity.nodes.recon) return { text: reconStageMap[activity.reconStage || "request"].text, owner: `${activity.owners.reconData} / ${activity.owners.reconRisk}` };
+      if (!activity.nodes.riskConfig) return { text: riskStageMap[activity.riskStage || "threshold"].text, owner: activity.owners.risk };
+      return { text: "全部配置已完成", owner: activity.owners.pm };
+    }
+
+    function getCurrentOwner(activity) {
+      return getCurrentTodo(activity).owner;
+    }
+
+    function getActivityHint(activity) {
+      const todo = getCurrentTodo(activity);
+      if (!activity.nodes.risk) return "创建活动部分：等待风控产品填写风控ID";
+      if (!activity.businessFilled) return "创建活动部分：已创建风控配置任务，等待业务产品填写业务信息";
+      if (!activity.nodes.biz) return "创建活动部分：业务信息已提交，等待风控产品确认";
+      if (!activity.configStarted) return "创建活动部分已完成，可由业务产品开启活动配置";
+      if (activity.needRecon && !activity.nodes.recon) return `配置活动部分：对账流程进行中（${todo.text}）`;
+      if (!activity.nodes.riskConfig) return `配置活动部分：风控配置进行中（${todo.text}）`;
+      return "活动已完成：对账（如需）与风控阈值/场景均已配置";
+    }
+
+    function pushNotification({ title, content, to }) {
+      notificationSeq += 1;
+      state.notifications.unshift({
+        id: `nt-${notificationSeq}`,
+        title,
+        content,
+        to,
+        time: "刚刚",
+        unread: true
+      });
+    }
+
+    function triggerNodeNotification(activity, node) {
+      const messageMap = {
+        riskId: { content: `活动《${activity.name}》基础信息已提交，待配置风控ID。`, to: activity.owners.risk },
+        biz: { content: `活动《${activity.name}》风控ID已配置，待填写业务信息。`, to: activity.owners.data },
+        bizReview: { content: `活动《${activity.name}》业务信息已提交，待风控产品确认创建。`, to: activity.owners.risk },
+        startConfig: { content: `活动《${activity.name}》已创建完成，请开启活动配置。`, to: activity.owners.pm },
+        recon: { content: `活动《${activity.name}》已开启活动配置，当前待提需。`, to: `${activity.owners.reconData}、${activity.owners.reconRisk}` },
+        riskConfig: { content: `活动《${activity.name}》当前待确认风控场景、活动预算并配置预警/熔断。`, to: activity.owners.risk },
+        completed: { content: `活动《${activity.name}》对账（如需）与风控配置均已完成。`, to: activity.owners.pm }
+      };
+      const message = messageMap[node];
+      if (!message) return;
+      pushNotification({ title: node === "completed" ? "活动已完成提醒" : "节点待处理提醒", content: message.content, to: message.to });
+    }
+
+    function saveRiskId(activityId) {
+      const activity = getActivityById(activityId);
+      if (!activity || !canEnterNode(activity, "risk")) {
+        showToast(activity ? getNodeBlockReason(activity, "risk") : "未找到活动");
+        return;
+      }
+      activity.riskId = document.getElementById("riskIdInput")?.value?.trim() || `risk_${activity.id.toLowerCase().replace(/-/g, "_")}`;
+      activity.owners.risk = document.getElementById("riskOwnerInput")?.value?.trim() || activity.owners.risk;
+      activity.nodes.risk = true;
+      showToast("风控ID已配置，业务信息任务已生成");
+      triggerNodeNotification(activity, "biz");
+      state.activeActivityId = activityId;
+      navigate("c-activity");
+      renderNotifications();
+    }
+
+    function advanceRiskConfigStage(activityId) {
+      const activity = getActivityById(activityId);
+      if (!activity || !canEnterNode(activity, "riskConfig")) {
+        showToast(activity ? getNodeBlockReason(activity, "riskConfig") : "未找到活动");
+        return;
+      }
+      const stage = activity.riskStage || "threshold";
+      if (["threshold", "points"].includes(stage)) {
+        collectRiskScenes(activity);
+        activity.riskSceneStatus = "已确认";
+        activity.riskSceneChanged = false;
+      }
+      if (stage === "budget") collectRiskControls(activity);
+      if (stage === "riskConfirm") collectRiskControls(activity);
+      const nextStage = riskStageMap[stage].next;
+      activity.riskStage = nextStage;
+      if (nextStage === "done") {
+        activity.nodes.riskConfig = true;
+        showToast("已完成风控阈值与场景配置，活动已完成");
+        triggerNodeNotification(activity, "completed");
+        state.activeActivityId = activityId;
+        navigate("c-activity");
+        renderNotifications();
+        return;
+      }
+      showToast(`已保存，下一步：${riskStageMap[nextStage].text}`);
+      renderView();
+      renderNotifications();
+    }
+
+    function startActivityConfig(activityId) {
+      const activity = getActivityById(activityId);
+      if (!activity || !canEnterNode(activity, "startConfig")) {
+        showToast(activity ? getNodeBlockReason(activity, "startConfig") : "未找到活动");
+        return;
+      }
+      activity.configStarted = true;
+      showToast(activity.needRecon ? "活动配置已开启，进入对账流程" : "活动配置已开启，进入风控配置流程");
+      triggerNodeNotification(activity, activity.needRecon ? "recon" : "riskConfig");
+      renderView();
+      renderNotifications();
+    }
+
+    function collectBusinessItems(activity) {
+      const cards = [...document.querySelectorAll("[data-business-item]")];
+      if (!cards.length) return;
+      activity.businessItems = cards.map(card => ({
+        name: card.querySelector('[data-biz-field="name"]')?.value?.trim() || "",
+        id: card.querySelector('[data-biz-field="id"]')?.value?.trim() || "",
+        play: card.querySelector('[data-biz-field="play"]')?.value?.trim() || "",
+        pool: card.querySelector('[data-biz-field="pool"]')?.value?.trim() || "",
+        userType: card.querySelector('[data-biz-field="userType"]')?.value?.trim() || ""
+      }));
+    }
+
+    function submitBusinessInfo(activityId) {
+      const activity = getActivityById(activityId);
+      if (!activity || !canEnterNode(activity, "biz")) {
+        showToast(activity ? getNodeBlockReason(activity, "biz") : "未找到活动");
+        return;
+      }
+      collectBusinessItems(activity);
+      if (!activity.businessItems?.length || activity.businessItems.some(item => !item.name || !item.id)) {
+        showToast("请至少填写一条完整的业务名称和业务ID");
+        return;
+      }
+      const needRecon = document.getElementById("bizNeedRecon")?.value === "是";
+      const reconDataWecomId = document.getElementById("bizReconDataWecomId")?.value?.trim() || "";
+      const strategyOwner = document.getElementById("bizStrategyOwner")?.value?.trim() || "";
+      if (needRecon && !reconDataWecomId) {
+        showToast("选择“需要对账”后，请填写数据对账负责人企微ID");
+        return;
+      }
+      activity.needRecon = needRecon;
+      activity.reconStage = needRecon ? "request" : "disabled";
+      activity.owners.data = strategyOwner || activity.owners.data;
+      activity.owners.reconDataWecomId = needRecon ? reconDataWecomId : "";
+      activity.businessFilled = true;
+      showToast("业务信息已提交，待风控产品确认创建");
+      triggerNodeNotification(activity, "bizReview");
+      state.activeActivityId = activityId;
+      navigate("c-activity");
+      renderNotifications();
+    }
+
+    function confirmBusinessInfo(activityId) {
+      const activity = getActivityById(activityId);
+      if (!activity || !canEnterNode(activity, "bizReview")) {
+        showToast(activity ? getNodeBlockReason(activity, "bizReview") : "未找到活动");
+        return;
+      }
+      activity.nodes.biz = true;
+      activity.creationCompleted = true;
+      state.activityViewTab = "configuration";
+      showToast("已确认业务信息，正式活动已创建并进入配置活动列表");
+      triggerNodeNotification(activity, "startConfig");
+      state.activeActivityId = activityId;
+      navigate("c-activity");
+      renderNotifications();
+    }
+
+    function advanceReconStage(activityId) {
+      const activity = getActivityById(activityId);
+      if (!activity || !canEnterNode(activity, "recon")) {
+        showToast(activity ? getNodeBlockReason(activity, "recon") : "未找到活动");
+        return;
+      }
+      const stage = activity.reconStage || "request";
+      const d = ensureReconDetail(activity);
+      const now = new Date().toISOString().slice(0, 16).replace("T", " ");
+      // 提交当前节点时，回填该节点的明细数据（原型示意）
+      if (stage === "riskConfirm") {
+        const result = document.querySelector('input[name="reconVerify"]:checked')?.value || "";
+        const wecomId = document.getElementById("reconRiskWecomId")?.value?.trim() || "";
+        const opinion = document.getElementById("reconRiskOpinion")?.value?.trim() || "";
+        if (!result) {
+          showToast("请选择审核结论");
+          return;
+        }
+        if (!wecomId) {
+          showToast("请填写风控对账负责人企微ID");
+          return;
+        }
+        d.riskConfirm = { result, opinion, person: activity.owners.reconRisk, wecomId, time: now };
+      } else if (stage === "schedule" || stage === "devSchedule") {
+        d.schedule = { date: d.schedule.date || "2026-07-25", person: activity.owners.reconRisk, time: now };
+      } else if (stage === "devCompute" || stage === "compute") {
+        d.compute = { taskId: d.compute.taskId || `TASK${activity.id.replace(/\D/g, "")}`, tableName: d.compute.tableName || `wsg_ecommerce_ops.t_dws_wxec_crowd_pkg_${activity.id.toLowerCase().replace(/-/g, "_")}_df`, count: d.compute.count || "预估约 1,200,000 人", time: now };
+      } else if (stage === "dataCheck" || stage === "check") {
+        d.dataCheck = { result: "pass", opinion: "数据量级与预期一致，核对通过", person: activity.owners.reconData, time: now };
+      }
+      const nextStage = reconStageMap[stage].next;
+      activity.reconStage = nextStage;
+      if (nextStage === "done") {
+        activity.nodes.recon = true;
+        showToast("数据核对通过，对账已完成，状态同步至活动管理页");
+        triggerNodeNotification(activity, "riskConfig");
+        state.activeActivityId = activityId;
+        navigate("c-activity");
+        renderNotifications();
+        return;
+      }
+      showToast(`已提交，下一步：${reconStageMap[nextStage].text}`);
+      renderView();
+      renderNotifications();
+    }
+
+    function completeNode(activityId, node) {
+      const activity = getActivityById(activityId);
+      if (!activity || !canEnterNode(activity, node)) {
+        showToast(activity ? getNodeBlockReason(activity, node) : "未找到活动");
+        return;
+      }
+      activity.nodes[node] = true;
+      const nodeTextMap = { circle: "圈品", online: "上线检查" };
+      showToast(`已完成：${nodeTextMap[node] || "当前节点"}`);
+      if (node === "circle") triggerNodeNotification(activity, "online");
+      if (node === "online") {
+        pushNotification({ title: "活动已完成", content: `活动《${activity.name}》已通过上线检查，状态更新为“已完成”。`, to: activity.owners.pm });
+      }
+      renderView();
+      renderNotifications();
+    }
+
+    function getPendingTasks() {
+      return state.cActivities.filter(item => !item.nodes.riskConfig).map(activity => {
+        if (!activity.creationCompleted) {
+          if (!activity.nodes.risk) return { activity, node: "risk", title: "配置风控ID", stage: "活动草稿", owner: activity.owners.risk };
+          if (!activity.businessFilled) return { activity, node: "biz", title: "填写业务信息", stage: "活动草稿", owner: activity.owners.data };
+          return { activity, node: "bizReview", title: "确认活动创建", stage: "活动草稿", owner: activity.owners.risk };
+        }
+        if (!activity.configStarted) return { activity, node: "startConfig", title: "开启活动配置", stage: "正式活动", owner: activity.owners.pm };
+        if (activity.needRecon && !activity.nodes.recon) return { activity, node: "recon", title: reconStageMap[activity.reconStage || "request"].text, stage: "对账任务", owner: `${activity.owners.reconData} / ${activity.owners.reconRisk}` };
+        return { activity, node: "riskConfig", title: riskStageMap[activity.riskStage || "threshold"].text, stage: "风控策略配置", owner: activity.owners.risk };
+      });
+    }
+
+    function renderNotifications() {
+      const tasks = getPendingTasks();
+      const count = tasks.length;
+      notifyCount.textContent = String(count);
+      notifyCount.style.display = count > 0 ? "inline-flex" : "none";
+      const todoTab = document.getElementById("taskTabTodo");
+      const noticeTab = document.getElementById("taskTabNotice");
+      todoTab?.classList.toggle("active", state.taskCenterTab === "todo");
+      noticeTab?.classList.toggle("active", state.taskCenterTab === "notice");
+
+      if (state.taskCenterTab === "todo") {
+        if (tasks.length === 0) {
+          notifyList.innerHTML = `<div class="notify-item"><p>暂无待办任务</p></div>`;
+          return;
+        }
+        notifyList.innerHTML = tasks.map(task => `
+          <article class="notify-item unread">
+            <h4>${task.title}</h4>
+            <p>活动：${task.activity.name} ｜ 阶段：${task.stage}</p>
+            <div class="notify-meta"><span>处理人：${task.owner}</span><span>待处理</span></div>
+            <div style="margin-top:8px;"><button class="mini-btn blue" data-action="task-open" data-id="${task.activity.id}" data-node="${task.node}">立即处理</button></div>
+          </article>
+        `).join("");
+        return;
+      }
+
+      if (state.notifications.length === 0) {
+        notifyList.innerHTML = `<div class="notify-item"><p>暂无通知消息</p></div>`;
+        return;
+      }
+      notifyList.innerHTML = state.notifications.slice(0, 12).map(item => `
+        <article class="notify-item ${item.unread ? "unread" : ""}">
+          <h4>${item.title}</h4>
+          <p>${item.content}</p>
+          <div class="notify-meta"><span>接收人：${item.to}</span><span>${item.time}</span></div>
+        </article>
+      `).join("");
+    }
+
+    function toggleNotifyPanel() {
+      state.notifyPanelOpen = !state.notifyPanelOpen;
+      notifyPanel.classList.toggle("show", state.notifyPanelOpen);
+    }
+
+    function markNotificationsRead() {
+      state.notifications.forEach(item => { item.unread = false; });
+      renderNotifications();
+    }
+
+    function bProjectView() {
+      return `
+        <div class="head-row">
+          <div>
+            <div class="crumb">营销活动管理系统 / B端项目 / 立项信息提交</div>
+            <h1 class="page-title">立项信息提交</h1>
+            <div class="page-sub">运营式入模提交，查看和提交 B 端项目立项信息</div>
+          </div>
+          <div class="right-actions">
+            <button class="btn ghost" data-action="refresh">刷新</button>
+            <button class="btn primary" data-action="new-project">新建立项</button>
+          </div>
+        </div>
+
+        <div class="info-strip">① 侧边栏 - 立项信息提交列表页</div>
+
+        <section class="card panel">
+          <div class="toolbar">
+            <input class="input" id="b1Keyword" placeholder="搜索项目名称 / 需求ID" />
+            <select class="select" id="b1Status">
+              <option>全状态</option>
+              <option>草稿</option>
+              <option>待评估</option>
+              <option>待决策</option>
+              <option>待激励立项</option>
+              <option>已完成</option>
+            </select>
+            <select class="select" id="b1Owner">
+              <option>全部负责人</option>
+              <option>laiziyang</option>
+              <option>jenny</option>
+              <option>tom</option>
+              <option>amy</option>
+            </select>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>需求ID</th>
+                <th>项目名称</th>
+                <th>需求负责人</th>
+                <th>当前状态</th>
+                <th>更新时间</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>P2026-032</strong></td>
+                <td><strong>618 商家售卖激励</strong></td>
+                <td>laiziyang</td>
+                <td><span class="status s-draft">草稿</span></td>
+                <td><strong>2026-05-27 10:02</strong></td>
+                <td><button class="link-btn" data-action="continue-edit">继续编辑</button></td>
+              </tr>
+              <tr>
+                <td><strong>P2026-031</strong></td>
+                <td><strong>618 私域达人激励</strong></td>
+                <td>jenny</td>
+                <td><span class="status s-warn">待评估</span></td>
+                <td><strong>2026-05-26 16:02</strong></td>
+                <td><button class="link-btn" data-action="b1-view">查看</button></td>
+              </tr>
+              <tr>
+                <td><strong>P2026-030</strong></td>
+                <td><strong>S 级新商成长激励</strong></td>
+                <td>tom</td>
+                <td><span class="status s-blue">待决策</span></td>
+                <td><strong>2026-05-26 14:18</strong></td>
+                <td><button class="link-btn" data-action="b1-view">查看</button></td>
+              </tr>
+              <tr>
+                <td><strong>P2026-029</strong></td>
+                <td><strong>带货机构日常激励</strong></td>
+                <td>amy</td>
+                <td><span class="status s-blue">待决策</span></td>
+                <td><strong>2026-05-26 11:40</strong></td>
+                <td><button class="link-btn" data-action="b1-view">查看</button></td>
+              </tr>
+              <tr>
+                <td><strong>P2026-028</strong></td>
+                <td><strong>店播潜力激励</strong></td>
+                <td>laiziyang</td>
+                <td><span class="status s-warn">待激励立项</span></td>
+                <td><strong>2026-05-26 10:05</strong></td>
+                <td><button class="mini-btn blue" data-nav="b-demand">提交计算需求</button></td>
+              </tr>
+              <tr>
+                <td><strong>P2026-024</strong></td>
+                <td><strong>视频号创作者扶持</strong></td>
+                <td>laiziyang</td>
+                <td><span class="status s-success">已完成</span></td>
+                <td><strong>2026-05-25 18:22</strong></td>
+                <td><button class="link-btn" data-action="b1-view">查看</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      `;
+    }
+
+    function filterBDemand() {
+      return bDemandRows.filter(row => {
+        const targetOk = state.bDemandFilter.target === "全部" || row.target.includes(state.bDemandFilter.target);
+        const resOk = state.bDemandFilter.resource === "全部" || row.budget.includes(state.bDemandFilter.resource);
+        const kw = state.bDemandFilter.keyword.trim();
+        const kwOk = !kw || row.name.includes(kw) || row.taskId.includes(kw) || row.bizId.includes(kw);
+        return targetOk && resOk && kwOk;
+      });
+    }
+
+    function bDemandView() {
+      const rows = filterBDemand();
+      const tbody = rows.map(row => `
+        <tr>
+          <td><strong>${row.id}</strong></td>
+          <td><span class="status s-blue">${row.target}</span></td>
+          <td><strong>${row.type}</strong></td>
+          <td><strong>${row.bizId}</strong></td>
+          <td><strong>${row.name}</strong></td>
+          <td><span class="status ${row.budget.includes("技术") ? "s-danger" : row.budget.includes("现金") ? "s-warn" : "s-blue"}">${row.budget}</span></td>
+          <td><strong>${row.taskId}</strong></td>
+          <td><strong>${row.taskName}</strong></td>
+          <td><strong>${row.start}</strong></td>
+          <td><button class="tiny-link" data-nav="b-recon">${row.action}</button></td>
+        </tr>
+      `).join("");
+
+      return `
+        <div class="head-row">
+          <div>
+            <div class="crumb">营销活动管理系统 / B端项目 / 计算需求提报</div>
+            <h1 class="page-title">激励哨兵全景图 - 需求管理</h1>
+            <div class="page-sub">查看和管理激励需求列表，支持多条件筛选</div>
+          </div>
+          <div class="right-actions">
+            <button class="btn ghost" data-nav="b-recon">全对账任务管理</button>
+          </div>
+        </div>
+
+        <section class="card panel">
+          <div class="toolbar">
+            <label style="font-weight:700;color:#2e4471;">需求状态</label>
+            <select class="select" id="b2Status">
+              <option>全部</option>
+              <option>进行中</option>
+              <option>已完成</option>
+            </select>
+            <label style="font-weight:700;color:#2e4471;">激励对象</label>
+            <select class="select" id="b2Target">
+              <option>全部</option>
+              <option>用户</option>
+              <option>商家</option>
+              <option>商家达人</option>
+            </select>
+            <label style="font-weight:700;color:#2e4471;">资源类型</label>
+            <select class="select" id="b2Resource">
+              <option>全部</option>
+              <option>技术服务费</option>
+              <option>现金</option>
+              <option>电脑成长卡</option>
+            </select>
+            <label style="font-weight:700;color:#2e4471;">活动名称</label>
+            <input class="input" id="b2Keyword" placeholder="请输入" value="${state.bDemandFilter.keyword}" />
+            <label style="font-weight:700;color:#2e4471;">立项ID</label>
+            <input class="input" placeholder="请输入" />
+            <label style="font-weight:700;color:#2e4471;">首次下发时间</label>
+            <input class="date" placeholder="开始日期, 结束日期" />
+            <button class="btn primary" data-action="b2-search">搜索</button>
+            <button class="btn ghost" data-action="b2-reset">重置</button>
+            <button class="btn green" data-action="b2-add">+ 新增</button>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>需求ID</th>
+                <th>激励对象</th>
+                <th>项目类型</th>
+                <th>激励平台立项id</th>
+                <th>活动名称</th>
+                <th>预算类型</th>
+                <th>激励平台任务id</th>
+                <th>任务名称</th>
+                <th>任务开始时间</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody>${tbody}</tbody>
+          </table>
+        </section>
+      `;
+    }
+
+    function bReconView() {
+      return `
+        <div class="head-row">
+          <div>
+            <div class="crumb">营销活动管理系统 / B端项目 / 对账任务管理</div>
+            <h1 class="page-title">全量对账任务管理</h1>
+            <div class="page-sub">查看和管理系统中的所有对账任务</div>
+          </div>
+          <div class="right-actions">
+            <button class="btn ghost" data-action="b3-export">导出</button>
+          </div>
+        </div>
+
+        <section class="card panel">
+          <div class="toolbar">
+            <label style="font-weight:700;color:#2e4471;">关键词</label>
+            <input class="input" placeholder="搜索任务名称或编码" />
+            <label style="font-weight:700;color:#2e4471;">任务编码</label>
+            <input class="input" placeholder="精确匹配任务编码" />
+            <label style="font-weight:700;color:#2e4471;">任务状态</label>
+            <select class="select"><option>全部状态</option><option>进行中</option><option>已完成</option></select>
+            <label style="font-weight:700;color:#2e4471;">当前节点</label>
+            <select class="select"><option>全部节点</option><option>节点2</option><option>节点5</option></select>
+            <button class="btn primary" data-action="b3-query">查询</button>
+            <button class="btn ghost" data-action="b3-reset">重置</button>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>任务名称</th>
+                <th>当前节点</th>
+                <th>节点备注</th>
+                <th>任务状态</th>
+                <th>创建时间</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>新跨技术服务费激竞激励26年7-12</strong><br />编码：TASK2026071002</td>
+                <td><strong>节点 5</strong><br />激励下发</td>
+                <td>—</td>
+                <td><span class="status s-blue">进行中</span></td>
+                <td><strong>2026-07-01 16:35:27</strong></td>
+                <td><button class="tiny-link" data-action="b3-edit">编辑</button></td>
+              </tr>
+              <tr>
+                <td><strong>热招26年中2免佣</strong><br />编码：TASK2026071001</td>
+                <td><strong>节点 5</strong><br />激励下发</td>
+                <td>—</td>
+                <td><span class="status s-blue">进行中</span></td>
+                <td><strong>2026-07-01 16:34:35</strong></td>
+                <td><button class="tiny-link" data-action="b3-edit">编辑</button></td>
+              </tr>
+              <tr>
+                <td><strong>11</strong><br />编码：TASK20260605001</td>
+                <td><strong>节点 5</strong><br />激励下发<br /><span class="status s-success">全部已完成</span></td>
+                <td>—</td>
+                <td><span class="status s-success">已完成</span></td>
+                <td><strong>2026-06-05 16:05:54</strong></td>
+                <td><button class="tiny-link" data-action="b3-edit">编辑</button></td>
+              </tr>
+              <tr>
+                <td><strong>热招品牌26年1上架激励直播</strong><br />编码：TASK20260713006</td>
+                <td><strong>节点 2</strong><br />对账风控计算</td>
+                <td>—</td>
+                <td><span class="status s-blue">进行中</span></td>
+                <td><strong>2026-07-13 17:11:07</strong></td>
+                <td><button class="tiny-link" data-action="b3-edit">编辑</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      `;
+    }
+
+    function cActivityView() {
+      const countStatus = text => state.cActivities.filter(item => getActivityMainStatus(item).text === text).length;
+      const pendingRiskId = countStatus("待创建风控ID");
+      const pendingBizInfo = countStatus("待创建业务信息");
+      const pendingRiskConfirm = countStatus("待风控确认");
+      const created = countStatus("已创建活动");
+      const pendingRecon = countStatus("待对账");
+      const pendingRiskConfig = countStatus("待配风控");
+      const completed = countStatus("已完成");
+
+      const rows = state.cActivities.map(activity => {
+        const progress = calcProgress(activity);
+        const mainStatus = getActivityMainStatus(activity);
+        const todo = getCurrentTodo(activity);
+        const riskIdStatus = nodeConfigStatus(activity, "risk");
+        const bizStatus = nodeConfigStatus(activity, "biz");
+        const reconStatus = nodeConfigStatus(activity, "recon");
+        const riskConfigStatus = nodeConfigStatus(activity, "riskConfig");
+        const riskAllowed = canEnterNode(activity, "risk");
+        const bizAllowed = canEnterNode(activity, "biz");
+        const bizReviewAllowed = canEnterNode(activity, "bizReview");
+        const startConfigAllowed = canEnterNode(activity, "startConfig");
+        const reconAllowed = canEnterNode(activity, "recon");
+        const riskConfigAllowed = canEnterNode(activity, "riskConfig");
+        const riskAction = activity.nodes.risk ? "已创建风控ID" : "去创建风控ID";
+        const bizAction = activity.nodes.biz ? "已确认业务信息" : (activity.businessFilled ? "去风控确认" : "去创建业务信息");
+        const reconAction = !activity.needRecon ? "对账未启用" : (activity.nodes.recon ? "已完成对账" : `去${reconStatus.text}`);
+        const riskConfigAction = activity.nodes.riskConfig ? "已完成风控" : `去${riskConfigStatus.text}`;
+
+        return `
+          <tr>
+            <td>
+              <strong>${activity.name}</strong><br />
+              活动ID：${activity.id} / 立项ID：${activity.projectId || "-"}<br />
+              券活动ID：${activity.couponId}
+              <div class="owner-line">当前环节负责人：${todo.owner}</div>
+            </td>
+            <td><span class="status ${mainStatus.cls}">${mainStatus.text}</span></td>
+            <td><strong>${todo.text}</strong><br /><span style="color:#7183a2;font-size:12px;">${todo.owner}</span></td>
+            <td><span class="status ${riskIdStatus.cls}">${riskIdStatus.text}</span></td>
+            <td><span class="status ${bizStatus.cls}">${bizStatus.text}</span></td>
+            <td><span class="status ${reconStatus.cls}">${reconStatus.text}</span></td>
+            <td><span class="status ${riskConfigStatus.cls}">${riskConfigStatus.text}</span></td>
+            <td>
+              ${progress.done}/${progress.total}
+              <div class="progress"><span style="width:${progress.percent}%"></span></div>
+              ${progress.percent}%
+            </td>
+            <td>
+              <div class="op-inline">
+                <button class="mini-btn" data-action="activity-open-node" data-id="${activity.id}" data-node="risk" ${riskAllowed ? "" : "disabled"}>${riskAction}</button>
+                <button class="mini-btn" data-action="activity-open-node" data-id="${activity.id}" data-node="${activity.businessFilled && !activity.nodes.biz ? "bizReview" : "biz"}" ${bizAllowed || bizReviewAllowed ? "" : "disabled"}>${bizAction}</button>
+                <button class="mini-btn" data-action="start-activity-config" data-id="${activity.id}" ${startConfigAllowed ? "" : "disabled"}>${activity.configStarted ? "已开启活动配置" : "开启活动配置"}</button>
+                <button class="mini-btn" data-action="activity-open-node" data-id="${activity.id}" data-node="recon" ${reconAllowed ? "" : "disabled"}>${reconAction}</button>
+                <button class="mini-btn blue" data-action="activity-open-node" data-id="${activity.id}" data-node="riskConfig" ${riskConfigAllowed ? "" : "disabled"}>${riskConfigAction}</button>
+              </div>
+              <div class="node-lock-tip">${getActivityHint(activity)}</div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      return `
+        <div class="head-row">
+          <div>
+            <div class="crumb">营销活动管理系统 / C端项目 / 活动管理</div>
+            <h1 class="page-title">活动管理</h1>
+            <div class="page-sub">活动流程分为“创建活动部分”和“配置活动部分”；每一行仅展示一个活动状态，并显示当前待办与责任人。</div>
+          </div>
+        </div>
+
+        <div class="info-strip">创建活动：新建活动 → 创建风控ID → 创建业务信息 → 风控确认 → 已创建活动；配置活动：对账（按需） → 配置风控阈值/场景 → 已完成。</div>
+
+        <section class="card panel">
+          <div class="head-row" style="margin-bottom:10px;">
+            <div class="right-actions" style="margin-left:auto;">
+              <button class="btn ghost" data-action="c1-refresh">刷新状态</button>
+              <button class="btn primary" data-action="open-activity-modal">新活动</button>
+              <button class="btn ghost" data-action="c1-export">导出列表</button>
+            </div>
+          </div>
+
+          <div class="metric-grid" style="grid-template-columns:repeat(7,minmax(116px,1fr));">
+            <div class="metric"><label>待创建风控ID</label><div class="num">${pendingRiskId}</div></div>
+            <div class="metric"><label>待创建业务信息</label><div class="num">${pendingBizInfo}</div></div>
+            <div class="metric"><label>待风控确认</label><div class="num">${pendingRiskConfirm}</div></div>
+            <div class="metric"><label>已创建活动</label><div class="num">${created}</div></div>
+            <div class="metric"><label>待对账</label><div class="num">${pendingRecon}</div></div>
+            <div class="metric"><label>待配风控</label><div class="num">${pendingRiskConfig}</div></div>
+            <div class="metric"><label>已完成</label><div class="num">${completed}</div></div>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>活动</th>
+                <th>活动状态</th>
+                <th>当前待办</th>
+                <th>风控ID</th>
+                <th>业务信息</th>
+                <th>对账</th>
+                <th>风控配置</th>
+                <th>总进度</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </section>
+      `;
+    }
+
+    function cActivityView() {
+      const activeTab = state.activityViewTab || "creation";
+      const creationRecords = state.cActivities.filter(item => !item.creationCompleted);
+      const formalActivities = state.cActivities.filter(item => item.creationCompleted);
+      const makeOpenButton = (activity, node, label, allowed) => `<button class="mini-btn" data-action="activity-open-node" data-id="${activity.id}" data-node="${node}" ${allowed ? "" : "disabled"}>${label}</button>`;
+      const makeStartButton = activity => `<button class="mini-btn blue" data-action="start-activity-config" data-id="${activity.id}" ${canEnterNode(activity, "startConfig") ? "" : "disabled"}>${activity.configStarted ? "已开启活动配置" : "开启活动配置"}</button>`;
+      const tabs = `
+        <div class="activity-tabs">
+          <button class="activity-tab ${activeTab === "creation" ? "active" : ""}" data-action="c-activity-tab" data-tab="creation">创建活动</button>
+          <button class="activity-tab ${activeTab === "configuration" ? "active" : ""}" data-action="c-activity-tab" data-tab="configuration">配置活动</button>
+          <button class="activity-tab ${activeTab === "todo" ? "active" : ""}" data-action="c-activity-tab" data-tab="todo">我的待办</button>
+        </div>`;
+
+      let panel = "";
+      if (activeTab === "creation") {
+        const rows = creationRecords.map(activity => {
+          const status = getActivityMainStatus(activity);
+          const todo = getCurrentTodo(activity);
+          let action = "";
+          if (!activity.nodes.risk) action = makeOpenButton(activity, "risk", "去创建风控ID", true);
+          else if (!activity.businessFilled) action = makeOpenButton(activity, "biz", "去创建业务信息", true);
+          else if (!activity.nodes.biz) action = makeOpenButton(activity, "bizReview", "去风控确认", true);
+          else action = `<button class="mini-btn" disabled>已创建活动</button>`;
+          return `
+            <tr>
+              <td><strong>CR-${activity.id}</strong><br /><span style="color:#7183a2;font-size:12px;">活动创建单</span></td>
+              <td><strong>${activity.name}</strong><br />立项ID：${activity.projectId}<br />券活动ID：${activity.couponId}</td>
+              <td><span class="status ${activity.nodes.risk ? "s-success" : "s-warn"}">${activity.nodes.risk ? "已生成" : "待生成"}</span></td>
+              <td><span class="status ${activity.businessFilled ? (activity.nodes.biz ? "s-success" : "s-blue") : "s-draft"}">${activity.nodes.biz ? "已确认" : activity.businessFilled ? "待确认" : "待填写"}</span></td>
+              <td><span class="status ${status.cls}">${status.text}</span></td>
+              <td><strong>${todo.text}</strong><br /><span style="color:#7183a2;font-size:12px;">${todo.owner}</span></td>
+              <td><div class="op-inline">${action}</div></td>
+            </tr>`;
+        }).join("") || `<tr><td colspan="7" style="text-align:center;color:#8aa0bf;padding:28px;">暂无创建中的活动，可发起活动创建。</td></tr>`;
+        panel = `
+          <div class="info-strip">这里处理的是“活动创建单”，不是正式活动。完成风控确认后，系统才创建正式活动并转入“配置活动”。</div>
+          <section class="card panel">
+            <div class="head-row" style="margin-bottom:10px;">
+              <div><h2 style="margin:0;font-size:20px;color:#142749;">活动创建单</h2><div class="page-sub" style="margin:4px 0 0;">新建活动 → 创建风控ID → 创建业务信息 → 风控确认</div></div>
+              <div class="right-actions"><button class="btn primary" data-action="open-activity-modal">发起活动创建</button></div>
+            </div>
+            <div class="metric-grid" style="grid-template-columns:repeat(3,minmax(120px,1fr));">
+              <div class="metric"><label>待创建风控ID</label><div class="num">${creationRecords.filter(item => !item.nodes.risk).length}</div></div>
+              <div class="metric"><label>待创建业务信息</label><div class="num">${creationRecords.filter(item => item.nodes.risk && !item.businessFilled).length}</div></div>
+              <div class="metric"><label>待风控确认</label><div class="num">${creationRecords.filter(item => item.businessFilled && !item.nodes.biz).length}</div></div>
+            </div>
+            <table><thead><tr><th>创建单号</th><th>活动信息</th><th>风控配置草稿</th><th>业务配置草稿</th><th>创建状态</th><th>当前待办</th><th>操作</th></tr></thead><tbody>${rows}</tbody></table>
+          </section>`;
+      } else if (activeTab === "configuration") {
+        const rows = formalActivities.map(activity => {
+          const status = getActivityMainStatus(activity);
+          const todo = getCurrentTodo(activity);
+          const recon = nodeConfigStatus(activity, "recon");
+          const riskConfig = nodeConfigStatus(activity, "riskConfig");
+          let action = "";
+          if (!activity.configStarted) action = makeStartButton(activity);
+          else if (activity.needRecon && !activity.nodes.recon) action = makeOpenButton(activity, "recon", `去${recon.text}`, true);
+          else if (!activity.nodes.riskConfig) action = makeOpenButton(activity, "riskConfig", `去${riskConfig.text}`, true);
+          else action = `<button class="mini-btn" disabled>已完成</button>`;
+          return `
+            <tr>
+              <td><strong>${activity.name}</strong><br />活动ID：${activity.id}<br />券活动ID：${activity.couponId}</td>
+              <td><span class="status ${status.cls}">${status.text}</span></td>
+              <td><strong>${todo.text}</strong><br /><span style="color:#7183a2;font-size:12px;">${todo.owner}</span></td>
+              <td><span class="status ${recon.cls}">${recon.text}</span></td>
+              <td><span class="status ${riskConfig.cls}">${riskConfig.text}</span></td>
+              <td>${activity.needRecon ? "需要对账" : "无需对账"}</td>
+              <td><div class="op-inline">${action}</div></td>
+            </tr>`;
+        }).join("") || `<tr><td colspan="7" style="text-align:center;color:#8aa0bf;padding:28px;">暂无已创建活动。请先在“创建活动”完成创建流程。</td></tr>`;
+        panel = `
+          <div class="info-strip">这里仅展示已完成创建的正式活动。开启活动配置后：需要对账先走对账；无需对账直接进入风控阈值与场景配置。</div>
+          <section class="card panel">
+            <div class="head-row" style="margin-bottom:10px;"><div><h2 style="margin:0;font-size:20px;color:#142749;">正式活动</h2><div class="page-sub" style="margin:4px 0 0;">已创建活动 → 待对账（按需）→ 待配风控 → 已完成</div></div></div>
+            <div class="metric-grid" style="grid-template-columns:repeat(4,minmax(120px,1fr));">
+              <div class="metric"><label>已创建活动</label><div class="num">${formalActivities.filter(item => !item.configStarted).length}</div></div>
+              <div class="metric"><label>待对账</label><div class="num">${formalActivities.filter(item => item.configStarted && item.needRecon && !item.nodes.recon).length}</div></div>
+              <div class="metric"><label>待配风控</label><div class="num">${formalActivities.filter(item => item.configStarted && (!item.needRecon || item.nodes.recon) && !item.nodes.riskConfig).length}</div></div>
+              <div class="metric"><label>已完成</label><div class="num">${formalActivities.filter(item => item.nodes.riskConfig).length}</div></div>
+            </div>
+            <table><thead><tr><th>活动信息</th><th>活动状态</th><th>当前待办</th><th>对账进度</th><th>风控配置进度</th><th>对账要求</th><th>操作</th></tr></thead><tbody>${rows}</tbody></table>
+          </section>`;
+      } else {
+        const taskRows = state.cActivities.filter(item => !item.nodes.riskConfig).map(activity => {
+          const todo = getCurrentTodo(activity);
+          const status = getActivityMainStatus(activity);
+          let action = "";
+          if (!activity.creationCompleted) {
+            const node = !activity.nodes.risk ? "risk" : !activity.businessFilled ? "biz" : "bizReview";
+            const label = !activity.nodes.risk ? "处理风控ID" : !activity.businessFilled ? "填写业务信息" : "处理风控确认";
+            action = makeOpenButton(activity, node, label, true);
+          } else if (!activity.configStarted) action = makeStartButton(activity);
+          else if (activity.needRecon && !activity.nodes.recon) action = makeOpenButton(activity, "recon", "处理对账", true);
+          else action = makeOpenButton(activity, "riskConfig", "处理风控配置", true);
+          return `<tr><td><strong>${activity.name}</strong><br /><span style="color:#7183a2;font-size:12px;">${activity.creationCompleted ? "正式活动" : "活动创建单"}</span></td><td><span class="status ${status.cls}">${status.text}</span></td><td><strong>${todo.text}</strong></td><td>${todo.owner}</td><td><div class="op-inline">${action}</div></td></tr>`;
+        }).join("") || `<tr><td colspan="5" style="text-align:center;color:#8aa0bf;padding:28px;">暂无待办。</td></tr>`;
+        panel = `
+          <div class="info-strip">我的待办按当前环节归集。用户不需要理解完整链路，只需处理当前分配给自己的任务。</div>
+          <section class="card panel"><div class="head-row" style="margin-bottom:10px;"><div><h2 style="margin:0;font-size:20px;color:#142749;">我的待办</h2><div class="page-sub" style="margin:4px 0 0;">创建任务、对账任务、风控配置任务统一查看和处理。</div></div></div><table><thead><tr><th>对象</th><th>当前状态</th><th>待办事项</th><th>负责人</th><th>操作</th></tr></thead><tbody>${taskRows}</tbody></table></section>`;
+      }
+
+      return `
+        <div class="head-row"><div><div class="crumb">营销活动管理系统 / C端项目 / 活动管理</div><h1 class="page-title">活动管理</h1><div class="page-sub">活动创建单完成风控确认后，才生成正式活动；正式活动再进入对账和风控策略配置。</div></div></div>
+        ${tabs}
+        ${panel}`;
+    }
+
+    function cBizView() {
+      return `
+        <div class="head-row">
+          <div>
+            <div class="crumb">营销活动管理系统 / C端项目 / 活动业务配置</div>
+            <h1 class="page-title">活动业务配置</h1>
+            <div class="page-sub">数据侧用于活动业务步骤管理。</div>
+          </div>
+        </div>
+
+        <section class="card panel">
+          <div class="head-row" style="margin-bottom:8px;">
+            <div>
+              <div class="crumb">营销活动管理系统 / 活动业务配置</div>
+              <h2 style="margin:0;font-size:24px;color:#162a4f;">活动业务配置</h2>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <input class="input" placeholder="搜索业务名称 / 业务ID" />
+            <select class="select"><option>全环境</option><option>生产</option><option>测试</option></select>
+            <select class="select"><option>全状态</option><option>已上线</option><option>待发布</option></select>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>业务ID</th>
+                <th>业务名称</th>
+                <th>状态</th>
+                <th>是否循环</th>
+                <th>活动阶段</th>
+                <th>风控阶段</th>
+                <th>活动时间</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>act_test_levi_1</strong></td>
+                <td><strong>测试活动配置4</strong></td>
+                <td><span class="status s-danger">已修改未发布</span></td>
+                <td><span class="status s-warn">已停</span></td>
+                <td><span class="status s-blue">需求评审中</span></td>
+                <td><span class="status s-draft">研发测试中</span> <span class="status s-blue">已上线</span></td>
+                <td><strong>2026-06-23 20:33 至 2026-07-31 00:00</strong></td>
+                <td>
+                  <div class="op-inline">
+                    <button class="mini-btn" data-action="c2-view">查看</button>
+                    <button class="mini-btn" data-action="c2-edit">编辑</button>
+                    <button class="mini-btn blue" data-action="c2-publish">发布</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>bs34_2</strong></td>
+                <td><strong>测试卖降红色一老板</strong></td>
+                <td><span class="status s-success">已上线</span></td>
+                <td><span class="status s-success">正常</span></td>
+                <td><span class="status s-draft">需求评审中</span></td>
+                <td><span class="status s-blue">研发测试中</span> <span class="status s-blue">已上线</span></td>
+                <td><strong>2026-05-01 00:00</strong></td>
+                <td>
+                  <div class="op-inline">
+                    <button class="mini-btn" data-action="c2-view">查看</button>
+                    <button class="mini-btn" data-action="c2-edit">编辑</button>
+                    <button class="mini-btn blue" data-action="c2-publish">发布</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>act_test_levi_wi</strong></td>
+                <td><strong>测试入冬好物</strong></td>
+                <td><span class="status s-danger">已修改未发布</span></td>
+                <td><span class="status s-success">正常</span></td>
+                <td><span class="status s-draft">需求评审中</span></td>
+                <td><span class="status s-blue">研发测试中</span> <span class="status s-blue">已上线</span></td>
+                <td><strong>2026-06-09 00:00 至 2026-08-31 23:59</strong></td>
+                <td>
+                  <div class="op-inline">
+                    <button class="mini-btn" data-action="c2-view">查看</button>
+                    <button class="mini-btn" data-action="c2-edit">编辑</button>
+                    <button class="mini-btn blue" data-action="c2-publish">发布</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      `;
+    }
+
+    function cRiskView() {
+      return `
+        <div class="head-row">
+          <div>
+            <div class="crumb">营销活动管理系统 / C端项目 / 活动风控配置</div>
+            <h1 class="page-title">活动风控配置</h1>
+            <div class="page-sub">风控管理营销活动风险。</div>
+          </div>
+        </div>
+
+        <section class="card panel">
+          <div class="crumb">营销活动管理系统 / 活动风控配置</div>
+          <h2 style="margin:0 0 8px;font-size:24px;color:#162a4f;">活动风控配置</h2>
+
+          <div class="toolbar">
+            <input class="input" placeholder="搜索活动名称 / 风控ID" />
+            <select class="select"><option>全状态</option><option>已发布</option><option>审核中</option></select>
+            <select class="select"><option>全分类</option><option>活动玩法</option><option>新客拉新专项</option></select>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>风控ID</th>
+                <th>活动名称</th>
+                <th>活动描述</th>
+                <th>状态</th>
+                <th>活动时间</th>
+                <th>负责人</th>
+                <th>备注</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>bp_b4_woorder_cp590000004723</strong></td>
+                <td><strong>二单券活动</strong></td>
+                <td>平台新尝尝激励活动</td>
+                <td><span class="status s-success">已发布</span></td>
+                <td><strong>开始：2025-12-24 08:00<br />结束：2025-12-30 08:00</strong></td>
+                <td><strong>jewlyli</strong></td>
+                <td>从旧配置迁移</td>
+                <td>
+                  <div class="op-inline">
+                    <button class="mini-btn" data-action="c3-view">查看</button>
+                    <button class="mini-btn" data-action="c3-edit">编辑</button>
+                    <button class="mini-btn blue" data-action="c3-publish">发布</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>bp_b4_newuser_cp590000008312</strong></td>
+                <td><strong>新客首单满减券</strong></td>
+                <td>新客首单立减20元活动</td>
+                <td><span class="status s-success">已发布</span></td>
+                <td><strong>开始：2026-01-01 00:00<br />结束：2026-01-23 15:59</strong></td>
+                <td><strong>jenny</strong></td>
+                <td>Q1 新客拉新专项</td>
+                <td>
+                  <div class="op-inline">
+                    <button class="mini-btn" data-action="c3-view">查看</button>
+                    <button class="mini-btn" data-action="c3-edit">编辑</button>
+                    <button class="mini-btn blue" data-action="c3-publish">发布</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>bp_b4_likebuy_cp590000051009</strong></td>
+                <td><strong>集赞购物节</strong></td>
+                <td>集满10个赞兑换指定商品</td>
+                <td><span class="status s-warn">审核中</span></td>
+                <td><strong>开始：2026-06-01 10:00<br />结束：2026-06-18 23:59</strong></td>
+                <td><strong>tom</strong></td>
+                <td>618 活动玩法</td>
+                <td>
+                  <div class="op-inline">
+                    <button class="mini-btn" data-action="c3-view">查看</button>
+                    <button class="mini-btn" data-action="c3-edit">编辑</button>
+                    <button class="mini-btn blue" data-action="c3-publish">发布</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      `;
+    }
+
+    function cActivityView() {
+      const filter = state.activityFilter || "all";
+      const creationAll = state.cActivities.filter(item => !item.creationCompleted);
+      const formalAll = state.cActivities.filter(item => item.creationCompleted);
+      const formalOpen = formalAll.filter(item => !item.nodes.riskConfig);
+      const formalDone = formalAll.filter(item => item.nodes.riskConfig);
+      const showCreation = filter === "all" || filter === "creation";
+      const showFormal = filter === "all" || filter === "configuration" || filter === "completed";
+      const creationRecords = filter === "completed" ? [] : creationAll;
+      const formalRecords = filter === "completed" ? formalDone : filter === "configuration" ? formalOpen : formalAll;
+      const filterButton = (id, text) => `<button class="chip ${filter === id ? "active" : ""}" data-action="c-activity-filter" data-filter="${id}">${text}</button>`;
+      const openButton = (activity, node, text, allowed = true) => `<button class="mini-btn" data-action="activity-open-node" data-id="${activity.id}" data-node="${node}" ${allowed ? "" : "disabled"}>${text}</button>`;
+
+      const creationRows = creationRecords.map(activity => {
+        const status = getActivityMainStatus(activity);
+        const todo = getCurrentTodo(activity);
+        let action = "";
+        if (!activity.nodes.risk) action = openButton(activity, "risk", "去创建风控ID");
+        else if (!activity.businessFilled) action = openButton(activity, "biz", "去创建业务信息");
+        else if (!activity.nodes.biz) action = openButton(activity, "bizReview", "去风控确认");
+        return `<tr>
+          <td><strong>CR-${activity.id}</strong><br /><span style="color:#7183a2;font-size:12px;">活动创建单</span></td>
+          <td><strong>${activity.name}</strong><br />立项ID：${activity.projectId}<br />券活动ID：${activity.couponId}</td>
+          <td><span class="status ${status.cls}">${status.text}</span></td>
+          <td><strong>${todo.text}</strong><br /><span style="color:#7183a2;font-size:12px;">${todo.owner}</span></td>
+          <td><span class="status ${activity.nodes.risk ? "s-success" : "s-warn"}">${activity.nodes.risk ? "已生成" : "待生成"}</span></td>
+          <td><span class="status ${activity.nodes.biz ? "s-success" : activity.businessFilled ? "s-blue" : "s-draft"}">${activity.nodes.biz ? "已确认" : activity.businessFilled ? "待确认" : "待填写"}</span></td>
+          <td><div class="op-inline">${action}</div></td>
+        </tr>`;
+      }).join("") || `<tr><td colspan="7" style="text-align:center;color:#8aa0bf;padding:26px;">暂无创建中的活动。</td></tr>`;
+
+      const formalRows = formalRecords.map(activity => {
+        const status = getActivityMainStatus(activity);
+        const todo = getCurrentTodo(activity);
+        const recon = nodeConfigStatus(activity, "recon");
+        const riskConfig = nodeConfigStatus(activity, "riskConfig");
+        let action = "";
+        if (!activity.configStarted) action = `<button class="mini-btn blue" data-action="start-activity-config" data-id="${activity.id}">开启活动配置</button>`;
+        else if (activity.needRecon && !activity.nodes.recon) action = openButton(activity, "recon", `去${recon.text}`);
+        else if (!activity.nodes.riskConfig) action = openButton(activity, "riskConfig", `去${riskConfig.text}`);
+        else action = `<button class="mini-btn" disabled>已完成</button>`;
+        return `<tr>
+          <td><strong>${activity.name}</strong><br />活动ID：${activity.id}<br />券活动ID：${activity.couponId}</td>
+          <td><span class="status ${status.cls}">${status.text}</span></td>
+          <td><strong>${todo.text}</strong><br /><span style="color:#7183a2;font-size:12px;">${todo.owner}</span></td>
+          <td><span class="status ${recon.cls}">${recon.text}</span></td>
+          <td><span class="status ${riskConfig.cls}">${riskConfig.text}</span></td>
+          <td>${activity.needRecon ? "需要对账" : "无需对账"}</td>
+          <td><div class="op-inline">${action}</div></td>
+        </tr>`;
+      }).join("") || `<tr><td colspan="7" style="text-align:center;color:#8aa0bf;padding:26px;">暂无符合筛选条件的正式活动。</td></tr>`;
+
+      return `
+        <div class="head-row"><div><div class="crumb">营销活动管理系统 / C端项目 / 活动管理</div><h1 class="page-title">活动管理</h1><div class="page-sub">一个页面完成活动创建、正式活动配置与状态跟踪；创建单与正式活动在页面内分区展示。</div></div>
+          <div class="right-actions"><button class="btn primary" data-action="open-activity-modal">发起活动创建</button><button class="btn ghost" data-action="c1-export">导出列表</button></div></div>
+        <div class="info-strip">创建活动：新建活动 → 创建风控ID → 创建业务信息 → 风控确认；确认通过后正式活动自动进入下方“正式活动”区。</div>
+        <div class="chip-row">${filterButton("all", "全部")} ${filterButton("creation", "创建中")} ${filterButton("configuration", "配置中")} ${filterButton("completed", "已完成")}</div>
+        <div class="metric-grid" style="grid-template-columns:repeat(6,minmax(110px,1fr));">
+          <div class="metric"><label>待创建风控ID</label><div class="num">${creationAll.filter(item => !item.nodes.risk).length}</div></div>
+          <div class="metric"><label>待创建业务信息</label><div class="num">${creationAll.filter(item => item.nodes.risk && !item.businessFilled).length}</div></div>
+          <div class="metric"><label>待风控确认</label><div class="num">${creationAll.filter(item => item.businessFilled && !item.nodes.biz).length}</div></div>
+          <div class="metric"><label>已创建活动</label><div class="num">${formalAll.filter(item => !item.configStarted).length}</div></div>
+          <div class="metric"><label>待对账 / 待配风控</label><div class="num">${formalOpen.filter(item => item.configStarted).length}</div></div>
+          <div class="metric"><label>已完成</label><div class="num">${formalDone.length}</div></div>
+        </div>
+        ${showCreation ? `<section class="card panel" style="margin-top:12px;"><div class="head-row" style="margin-bottom:10px;"><div><h2 style="margin:0;font-size:20px;color:#142749;">活动创建任务</h2><div class="page-sub" style="margin:4px 0 0;">完成风控确认前，记录均为活动创建单，不作为正式活动参与后续对账和风控策略配置。</div></div></div><table><thead><tr><th>创建单号</th><th>活动信息</th><th>创建状态</th><th>当前待办</th><th>风控配置草稿</th><th>业务配置草稿</th><th>操作</th></tr></thead><tbody>${creationRows}</tbody></table></section>` : ""}
+        ${showFormal ? `<section class="card panel" style="margin-top:12px;"><div class="head-row" style="margin-bottom:10px;"><div><h2 style="margin:0;font-size:20px;color:#142749;">正式活动</h2><div class="page-sub" style="margin:4px 0 0;">风控确认通过后，正式活动在此处继续走对账（按需）和风控阈值/场景配置。</div></div></div><table><thead><tr><th>活动信息</th><th>活动状态</th><th>当前待办</th><th>对账进度</th><th>风控配置进度</th><th>对账要求</th><th>操作</th></tr></thead><tbody>${formalRows}</tbody></table></section>` : ""}`;
+    }
+
+    function cMyTodoView() {
+      const roleGroups = [
+        { key: "pm", label: "业务产品", hint: "活动基础信息、活动配置开启与发布协同" },
+        { key: "data", label: "数据产品", hint: "业务信息与人群包对账数据" },
+        { key: "risk", label: "风控产品", hint: "风控ID、场景确认、预算与策略配置" },
+        { key: "reconData", label: "对账数据", hint: "对账提需与数据核对" },
+        { key: "reconRisk", label: "对账风控开发", hint: "对账确认、排期与计算" }
+      ];
+      const roleTasks = Object.fromEntries(roleGroups.map(group => [group.key, []]));
+      getPendingTasks().forEach(task => {
+        const item = { task, activity: task.activity };
+        if (task.node === "startConfig") roleTasks.pm.push(item);
+        if (task.node === "biz") roleTasks.data.push(item);
+        if (["risk", "bizReview", "riskConfig"].includes(task.node)) roleTasks.risk.push(item);
+        if (task.node === "recon") {
+          roleTasks.reconData.push(item);
+          roleTasks.reconRisk.push(item);
+        }
+      });
+      const openTask = item => `<button class="mini-btn blue" data-action="task-open" data-id="${item.activity.id}" data-node="${item.task.node}">立即处理</button>`;
+      const cards = roleGroups.map(group => {
+        const items = roleTasks[group.key];
+        const body = items.length ? items.map(item => `<article class="lite-card" style="margin-top:10px;background:#fbfcff;border:1px solid #e2eaf6;"><div class="head-row" style="margin-bottom:6px;"><strong>${item.task.title}</strong><span class="status s-warn">待处理</span></div><div style="font-size:13px;color:#4c6287;">${item.activity.name}</div><div class="node-lock-tip">活动ID：${item.activity.id} · 负责人：${item.task.owner}</div><div style="margin-top:8px;">${openTask(item)}</div></article>`).join("") : `<div class="node-lock-tip" style="padding:18px 4px;">暂无待办</div>`;
+        return `<section class="card panel" style="margin-top:12px;"><div class="head-row" style="margin-bottom:0;"><div><h2 style="margin:0;font-size:18px;color:#142749;">${group.label}</h2><div class="page-sub" style="margin:4px 0 0;">${group.hint}</div></div><span class="status ${items.length ? "s-warn" : "s-success"}">${items.length} 项</span></div>${body}</section>`;
+      }).join("");
+      return `<div class="info-strip">我的待办按角色拆分展示。点击“立即处理”会进入当前节点表单；同一对账节点会同时出现在对账数据和对账风控开发的待办中。</div>${cards}`;
+    }
+
+    function cActivityView() {
+      const activeTab = ["configuration", "todo"].includes(state.activityViewTab) ? state.activityViewTab : "draft";
+      const draftRecords = state.cActivities.filter(item => !item.creationCompleted);
+      const formalActivities = state.cActivities.filter(item => item.creationCompleted);
+      const open = (activity, node, label, cls = "mini-btn") => `<button class="${cls}" data-action="activity-open-node" data-id="${activity.id}" data-node="${node}">${label}</button>`;
+      const tag = (text, cls) => `<span class="status ${cls}" style="margin:0 4px 4px 0;display:inline-block;">${text}</span>`;
+      const draftStatus = activity => {
+        if (!activity.nodes.risk) return { cls: "s-warn", text: "待配置风控ID" };
+        if (!activity.businessFilled) return { cls: "s-warn", text: "待填写业务信息" };
+        if (!activity.nodes.biz) return { cls: "s-blue", text: "待风控确认创建" };
+        return { cls: "s-success", text: "已创建活动" };
+      };
+      const configStatus = activity => {
+        if (!activity.configStarted) return activity.needRecon ? { cls: "s-warn", text: "待对账" } : { cls: "s-warn", text: "待配置风控" };
+        if (activity.needRecon && !activity.nodes.recon) return { cls: "s-blue", text: "对账中" };
+        if (!activity.nodes.riskConfig) return { cls: "s-blue", text: "风控配置中" };
+        return { cls: "s-success", text: "已完成" };
+      };
+      const reconProgress = activity => {
+        if (!activity.needRecon) return { cls: "s-draft", text: "不涉及" };
+        if (!activity.configStarted) return { cls: "s-draft", text: "待数据提需" };
+        return activity.nodes.recon ? { cls: "s-success", text: "已完成" } : { cls: "s-warn", text: reconStageMap[activity.reconStage || "request"].text };
+      };
+      const riskProgress = activity => {
+        if (activity.nodes.riskConfig) return { cls: "s-success", text: "已完成" };
+        if (!activity.configStarted) return { cls: "s-draft", text: "待策略确认风控点位" };
+        return { cls: "s-warn", text: riskStageMap[activity.riskStage || "threshold"].text };
+      };
+      const tabs = `<div class="activity-tabs"><button class="activity-tab ${activeTab === "draft" ? "active" : ""}" data-action="c-activity-tab" data-tab="draft">活动草稿</button><button class="activity-tab ${activeTab === "configuration" ? "active" : ""}" data-action="c-activity-tab" data-tab="configuration">配置活动</button><button class="activity-tab ${activeTab === "todo" ? "active" : ""}" data-action="c-activity-tab" data-tab="todo">我的待办</button></div>`;
+
+      let panel = "";
+      if (activeTab === "todo") {
+        panel = cMyTodoView();
+      } else if (activeTab === "draft") {
+        const rows = draftRecords.map(activity => {
+          const status = draftStatus(activity);
+          const todo = getCurrentTodo(activity);
+          const progress = [
+            tag("活动信息已填写", "s-success"),
+            tag(activity.nodes.risk ? "风控ID已完成" : "风控ID待填写", activity.nodes.risk ? "s-success" : "s-warn"),
+            tag(activity.businessFilled ? "业务信息已填写" : "业务信息待填写", activity.businessFilled ? "s-success" : "s-warn"),
+            tag(activity.nodes.biz ? "风控确认已完成" : "风控确认待处理", activity.nodes.biz ? "s-success" : "s-draft")
+          ].join("");
+          let action = "";
+          if (!activity.nodes.risk) action = open(activity, "risk", "填写风控ID", "mini-btn blue");
+          else if (!activity.businessFilled) action = open(activity, "biz", "填写业务信息", "mini-btn blue");
+          else if (!activity.nodes.biz) action = open(activity, "bizReview", "去风控确认", "mini-btn blue");
+          else action = `<button class="mini-btn" disabled>已创建活动</button>`;
+          return `<tr><td><strong>${activity.name}</strong><br />活动ID：${activity.id}<br />立项ID：${activity.projectId}<br />券活动ID：${activity.couponId}</td><td><span class="status ${status.cls}">${status.text}</span></td><td><strong>${todo.text}</strong><br /><span style="color:#7183a2;font-size:12px;">${todo.owner}</span></td><td>${progress}</td><td><div class="op-inline">${action}</div><div class="node-lock-tip">${getActivityHint(activity)}</div></td></tr>`;
+        }).join("") || `<tr><td colspan="5" style="text-align:center;color:#8aa0bf;padding:30px;">暂无活动草稿，可点击右上角“发起活动创建”。</td></tr>`;
+        panel = `<div class="info-strip">活动草稿流程：业务产品填写活动信息 → 风控产品填写风控ID → 数据填写业务信息 → 待风控确认创建。确认通过后自动进入“配置活动”。</div><section class="card panel"><div class="head-row" style="margin-bottom:10px;"><div><h2 style="margin:0;font-size:20px;color:#142749;">活动草稿</h2><div class="page-sub" style="margin:4px 0 0;">创建阶段的记录不参与对账和风控策略配置，页面只展示当前节点和当前待办。</div></div><div class="right-actions"><button class="btn primary" data-action="open-activity-modal">发起活动创建</button><button class="btn ghost" data-action="c1-export">导出列表</button></div></div><div class="metric-grid" style="grid-template-columns:repeat(4,minmax(120px,1fr));"><div class="metric"><label>待配置风控ID</label><div class="num">${draftRecords.filter(item => !item.nodes.risk).length}</div></div><div class="metric"><label>待填写业务信息</label><div class="num">${draftRecords.filter(item => item.nodes.risk && !item.businessFilled).length}</div></div><div class="metric"><label>待风控确认创建</label><div class="num">${draftRecords.filter(item => item.businessFilled && !item.nodes.biz).length}</div></div><div class="metric"><label>已创建活动</label><div class="num">${formalActivities.length}</div></div></div><table><thead><tr><th>活动信息</th><th>活动状态</th><th>当前待办</th><th>节点进度</th><th>操作</th></tr></thead><tbody>${rows}</tbody></table></section>`;
+      } else {
+        const rows = formalActivities.map(activity => {
+          const status = configStatus(activity);
+          const todo = getCurrentTodo(activity);
+          const recon = reconProgress(activity);
+          const risk = riskProgress(activity);
+          let action = "";
+          if (!activity.configStarted) action = `<button class="mini-btn blue" data-action="start-activity-config" data-id="${activity.id}">开始配置活动</button>`;
+          else if (activity.needRecon && !activity.nodes.recon) action = open(activity, "recon", `去${recon.text}`, "mini-btn blue");
+          else if (!activity.nodes.riskConfig) action = open(activity, "riskConfig", `去${risk.text}`, "mini-btn blue");
+          else action = `<button class="mini-btn" disabled>已完成</button>`;
+          return `<tr><td><strong>${activity.name}</strong><br />活动ID：${activity.id}<br />立项ID：${activity.projectId}<br />券活动ID：${activity.couponId}</td><td><span class="status ${status.cls}">${status.text}</span></td><td><strong>${todo.text}</strong><br /><span style="color:#7183a2;font-size:12px;">${todo.owner}</span></td><td><span class="status ${recon.cls}">${recon.text}</span></td><td><span class="status ${risk.cls}">${risk.text}</span></td><td>${activity.needRecon ? "需要对账" : "无需对账"}</td><td><div class="op-inline">${action}</div></td></tr>`;
+        }).join("") || `<tr><td colspan="7" style="text-align:center;color:#8aa0bf;padding:30px;">暂无已创建活动。完成活动草稿中的风控确认后，活动会自动进入此处。</td></tr>`;
+        panel = `<div class="info-strip">配置活动流程：${["待对账", "对账中", "待配置风控", "风控配置中", "已完成"].join(" → ")}。对账进度：待数据提需 → 待风控确认 → 待风控开发排期 → 待风控开发计算 → 待数据核对结果；风控进度：待策略确认风控点位 → 待产品填写活动预算 → 待风控产品确认并配置 → 已完成。</div><section class="card panel"><div class="head-row" style="margin-bottom:10px;"><div><h2 style="margin:0;font-size:20px;color:#142749;">配置活动</h2><div class="page-sub" style="margin:4px 0 0;">正式活动只展示当前节点、当前待办和对应的处理入口。</div></div><div class="right-actions"><button class="btn ghost" data-action="c1-export">导出列表</button></div></div><div class="metric-grid" style="grid-template-columns:repeat(5,minmax(120px,1fr));"><div class="metric"><label>待对账</label><div class="num">${formalActivities.filter(item => !item.configStarted && item.needRecon).length}</div></div><div class="metric"><label>对账中</label><div class="num">${formalActivities.filter(item => item.configStarted && item.needRecon && !item.nodes.recon).length}</div></div><div class="metric"><label>待配置风控</label><div class="num">${formalActivities.filter(item => !item.configStarted && !item.needRecon).length}</div></div><div class="metric"><label>风控配置中</label><div class="num">${formalActivities.filter(item => item.configStarted && (!item.needRecon || item.nodes.recon) && !item.nodes.riskConfig).length}</div></div><div class="metric"><label>已完成</label><div class="num">${formalActivities.filter(item => item.nodes.riskConfig).length}</div></div></div><table><thead><tr><th>活动信息</th><th>活动状态</th><th>当前待办</th><th>对账进度</th><th>风控进度</th><th>对账要求</th><th>操作</th></tr></thead><tbody>${rows}</tbody></table></section>`;
+      }
+      return `<div class="head-row"><div><div class="crumb">营销活动管理系统 / C端项目 / 活动管理</div><h1 class="page-title">活动管理</h1><div class="page-sub">活动管理拆分为“活动草稿”和“配置活动”两个子页面，当前节点完成后才可进入下一节点。</div></div></div>${tabs}${panel}`;
+    }
+
+    function cBizView() {
+      const rows = state.cActivities.filter(item => item.nodes.risk).map(activity => {
+        const status = activity.nodes.biz ? { cls: "s-success", text: "已确认" } : activity.businessFilled ? { cls: "s-blue", text: "待风控确认" } : { cls: "s-warn", text: "待填写" };
+        const source = activity.creationCompleted ? "正式活动" : `创建单 CR-${activity.id}`;
+        const node = activity.businessFilled && !activity.nodes.biz ? "bizReview" : "biz";
+        const label = activity.nodes.biz ? "已确认" : activity.businessFilled ? "去风控确认" : "去填写";
+        const allowed = !activity.nodes.biz && canEnterNode(activity, node);
+        return `<tr><td><strong>biz_${activity.id.toLowerCase().replace(/-/g, "_")}</strong></td><td><strong>${activity.name}</strong></td><td>${source}</td><td><span class="status ${status.cls}">${status.text}</span></td><td>${activity.needRecon ? "需要对账" : "无需对账"}</td><td>${activity.owners.data}</td><td><div class="op-inline"><button class="mini-btn" data-action="activity-open-node" data-id="${activity.id}" data-node="${node}" ${allowed ? "" : "disabled"}>${label}</button></div></td></tr>`;
+      }).join("") || `<tr><td colspan="7" style="text-align:center;color:#8aa0bf;padding:28px;">风控ID创建后，系统会自动生成业务配置草稿。</td></tr>`;
+      return `
+        <div class="head-row"><div><div class="crumb">营销活动管理系统 / C端项目 / 活动业务配置</div><h1 class="page-title">活动业务配置</h1><div class="page-sub">业务配置草稿由活动创建单自动生成；风控确认通过后，草稿升级并关联正式活动。</div></div></div>
+        <section class="card panel"><div class="info-strip">创建阶段：待填写 → 待风控确认；确认通过后：已确认。创建中的记录不可发布。</div>
+          <div class="toolbar"><input class="input" placeholder="搜索业务名称 / 业务ID" /><select class="select"><option>全部来源</option><option>活动创建单</option><option>正式活动</option></select><select class="select"><option>全部状态</option><option>待填写</option><option>待风控确认</option><option>已确认</option></select></div>
+          <table><thead><tr><th>业务ID</th><th>业务名称</th><th>配置来源</th><th>创建状态</th><th>是否需要对账</th><th>负责人</th><th>操作</th></tr></thead><tbody>${rows}</tbody></table>
+        </section>`;
+    }
+
+    function cRiskView() {
+      const rows = state.cActivities.map(activity => {
+        const creationStatus = activity.nodes.risk ? { cls: "s-success", text: "已创建风控ID" } : { cls: "s-warn", text: "待创建风控ID" };
+        const strategyStatus = !activity.creationCompleted ? { cls: "s-draft", text: "未创建正式活动" } : !activity.configStarted ? { cls: "s-draft", text: "未开启活动配置" } : activity.nodes.riskConfig ? { cls: "s-success", text: "已完成风控" } : { cls: "s-warn", text: riskStageMap[activity.riskStage || "threshold"].text };
+        const node = !activity.nodes.risk ? "risk" : activity.creationCompleted && activity.configStarted && !activity.nodes.riskConfig ? "riskConfig" : "";
+        const label = !activity.nodes.risk ? "去创建风控ID" : node === "riskConfig" ? "去配置风控" : "查看";
+        return `<tr><td><strong>risk_${activity.id.toLowerCase().replace(/-/g, "_")}</strong></td><td><strong>${activity.name}</strong></td><td><span class="status ${creationStatus.cls}">${creationStatus.text}</span></td><td><span class="status ${strategyStatus.cls}">${strategyStatus.text}</span></td><td>${activity.owners.risk}</td><td>来源：${activity.creationCompleted ? "正式活动" : "活动创建单"}</td><td><div class="op-inline"><button class="mini-btn" data-action="${node ? "activity-open-node" : "c3-view"}" data-id="${activity.id}" data-node="${node}" ${node || activity.nodes.risk ? "" : "disabled"}>${label}</button></div></td></tr>`;
+      }).join("");
+      return `
+        <div class="head-row"><div><div class="crumb">营销活动管理系统 / C端项目 / 活动风控配置</div><h1 class="page-title">活动风控配置</h1><div class="page-sub">同一条风控配置记录先用于创建风控ID，正式活动开启配置后再承接阈值、场景与核对。</div></div></div>
+        <section class="card panel"><div class="info-strip">创建活动阶段只处理风控ID；阈值、风控点位和核对仅在正式活动的配置阶段处理。列表通过“风控ID创建 / 风控策略配置”两列区分两个阶段。</div>
+          <table><thead><tr><th>风控配置ID</th><th>活动名称</th><th>风控ID创建</th><th>风控策略配置</th><th>负责人</th><th>来源</th><th>操作</th></tr></thead><tbody>${rows}</tbody></table>
+        </section>`;
+    }
+
+    function cReconView() {
+      const list = state.cActivities.filter(item => item.needRecon && item.configStarted);
+      let total = list.length, doneCnt = 0, doingCnt = 0;
+      const rows = list.map(activity => {
+        ensureReconDetail(activity);
+        const done = activity.nodes.recon;
+        const step = getReconCurrentStep(activity);      // 1-6
+        if (done) doneCnt++; else doingCnt++;
+        const nodeLabel = done ? "节点5 · 数据核对" : `节点${step} · ${reconNodeNames[step - 1]}`;
+        const stCls = done ? "s-success" : "s-blue";
+        const stText = done ? "已完成" : "进行中";
+        const bizId = (activity.businessItems && activity.businessItems[0] && activity.businessItems[0].id) || activity.id.replace("ACT", "biz");
+        const owner = step <= 1 ? activity.owners.reconData : (step === 5 || done ? activity.owners.reconData : activity.owners.reconRisk);
+        const schedule = activity.reconDetail.schedule.date || "待排期";
+        return `<tr>
+          <td><strong>${activity.name}</strong><br /><span style="font-size:11px;color:#9ca3af;">${bizId} · ${activity.id}</span></td>
+          <td><span class="node-tag">${nodeLabel}</span></td>
+          <td><span class="status ${stCls}">${stText}</span></td>
+          <td>${owner}</td>
+          <td>${schedule}</td>
+          <td><div class="op-inline"><button class="mini-btn blue" data-action="activity-open-node" data-id="${activity.id}" data-node="recon">详情</button></div></td>
+        </tr>`;
+      }).join("") || `<tr><td colspan="6" style="text-align:center;color:#8aa0bf;padding:28px;">正式活动开启配置且业务信息选择“需要对账”后，系统会自动生成对账任务。</td></tr>`;
+      return `
+        <div class="head-row"><div><div class="crumb">营销活动管理系统 / C端项目 / 对账任务管理</div><h1 class="page-title">对账任务管理</h1><div class="page-sub">管理 C 端激励人群包对账全流程，跟踪对账提需 → 风控确认 → 对账排期 → 对账计算 → 数据核对 五个节点。</div></div></div>
+        <div class="metric-grid" style="grid-template-columns:repeat(4,minmax(120px,1fr));">
+          <div class="metric"><label>对账任务总数</label><div class="num">${total}</div></div>
+          <div class="metric"><label>进行中</label><div class="num">${doingCnt}</div></div>
+          <div class="metric"><label>已完成</label><div class="num">${doneCnt}</div></div>
+          <div class="metric"><label>流程节点</label><div class="num">5</div></div>
+        </div>
+        <section class="card panel"><div class="info-strip">对账任务自动生成条件：正式活动已创建 + 已开启活动配置 + 业务信息选择“需要对账”。点击“详情”查看五节点流程与当前节点操作。</div>
+          <table><thead><tr><th>业务ID / 活动名称</th><th>当前节点</th><th>当前状态</th><th>当前负责人</th><th>对账排期</th><th>操作</th></tr></thead><tbody>${rows}</tbody></table>
+        </section>`;
+    }
+
+    function cBizFormView() {
+      const activity = getActivityById(state.activeActivityId) || state.cActivities[0];
+      if (!Array.isArray(activity.businessItems) || activity.businessItems.length === 0) {
+        activity.businessItems = [{ name: `${activity.name}-业务信息1`, id: activity.id.replace("ACT", "biz"), play: "新客拉新激励", pool: "暑期拉新补贴品池", userType: "新注册用户" }];
+      }
+      const items = activity.businessItems;
+      const itemCards = items.map((item, index) => `
+        <section class="lite-card" data-business-item="${index}" style="margin-bottom:12px;background:#fbfcff;border:1px solid #e2eaf6;">
+          <div class="head-row" style="margin-bottom:10px;"><strong>业务信息 ${index + 1}</strong><span class="status s-draft">待填写</span></div>
+          <div class="config-grid">
+            <div class="field"><label>业务名称</label><input data-biz-field="name" value="${item.name || ""}" /></div>
+            <div class="field"><label>业务ID</label><input data-biz-field="id" value="${item.id || ""}" /></div>
+            <div class="field"><label>玩法</label><input data-biz-field="play" value="${item.play || ""}" /></div>
+            <div class="field"><label>补贴品池</label><input data-biz-field="pool" value="${item.pool || ""}" /></div>
+            <div class="field"><label>补贴用户类型</label><input data-biz-field="userType" value="${item.userType || ""}" /></div>
+          </div>
+        </section>`).join("");
+      const needsRecon = activity.needRecon === true;
+      return `
+        <div class="crumb">营销活动管理系统 / C端项目 / 活动业务配置</div>
+        <div class="config-shell"><div class="config-modal">
+          <h3>填写活动业务信息</h3>
+          <div class="page-sub" style="margin:4px 0 14px;">请依次核对活动信息、风控信息，再填写业务信息；全部保存后进入“待风控确认创建”。</div>
+
+          <section class="lite-card" style="margin-bottom:14px;background:#f5f8ff;">
+            <strong>活动信息</strong>
+            <div class="config-grid" style="margin-top:10px;">
+              <div class="field"><label>活动名称</label><input value="${activity.name}" readonly /></div>
+              <div class="field"><label>活动ID</label><input value="${activity.id}" readonly /></div>
+              <div class="field"><label>立项ID</label><input value="${activity.projectId}" readonly /></div>
+              <div class="field"><label>券活动ID</label><input value="${activity.couponId}" readonly /></div>
+              <div class="field"><label>活动PRD文档链接</label>${activity.prdDocUrl ? `<div style="display:flex;gap:8px;align-items:center;"><input value="${activity.prdDocUrl}" readonly style="flex:1;" /><a class="btn ghost" href="${activity.prdDocUrl}" target="_blank" rel="noopener">查看文档</a></div>` : `<input value="未填写" readonly />`}</div>
+            </div>
+          </section>
+
+          <section class="lite-card" style="margin-bottom:14px;background:#f8fbff;">
+            <strong>风控信息</strong>
+            <div class="config-grid" style="margin-top:10px;">
+              <div class="field"><label>风控ID</label><input value="${activity.riskId || "未填写"}" readonly /></div>
+              <div class="field"><label>风控负责人</label><input value="${activity.owners.risk || "未分配"}" readonly /></div>
+            </div>
+          </section>
+
+          <section class="lite-card" style="background:#fff;">
+            <strong>业务信息</strong>
+            <div style="margin-top:10px;">${itemCards}</div>
+            <div class="head-row" style="margin:4px 0 14px;">
+              <button class="btn ghost" data-action="add-business-info" data-id="${activity.id}">＋新增业务信息</button>
+              <span class="node-lock-tip">已添加 ${items.length} 条业务信息</span>
+            </div>
+            <div class="config-grid">
+              <div class="field"><label>是否需要对账</label><select id="bizNeedRecon"><option value="否" ${needsRecon ? "" : "selected"}>否</option><option value="是" ${needsRecon ? "selected" : ""}>是</option></select></div>
+              <div class="field" id="bizReconOwnerIdField" style="${needsRecon ? "" : "display:none;"}"><label><span class="req">*</span> 数据对账负责人企微ID</label><input id="bizReconDataWecomId" value="${activity.owners.reconDataWecomId || ""}" placeholder="请输入数据对账负责人企微ID" /></div>
+              <div class="field"><label>策略产品负责人</label><input id="bizStrategyOwner" value="${activity.owners.data}" /></div>
+              <div class="field"><label>活动时间</label><input value="2026-07-01 至 2026-07-31" /></div>
+            </div>
+          </section>
+          <div class="config-footer"><button class="btn ghost" data-nav="c-activity">取消</button><button class="btn primary" data-action="save-biz-info" data-id="${activity.id}">提交并待风控确认创建</button></div>
+        </div></div>`;
+    }
+
+    function ensureRiskScenes(activity) {
+      const defaults = ["黑产识别", "设备风险", "频控"];
+      if (!Array.isArray(activity.riskScenes) || !activity.riskScenes.length) activity.riskScenes = defaults.slice();
+      if (!Array.isArray(activity.riskSceneConfigs)) activity.riskSceneConfigs = [];
+      activity.riskSceneConfigs = activity.riskScenes.map((scene, index) => ({
+        scene,
+        dailyBudgetWan: activity.riskSceneConfigs[index]?.dailyBudgetWan || "",
+        dailyWarningWan: activity.riskSceneConfigs[index]?.dailyWarningWan || "",
+        dailyFuseWan: activity.riskSceneConfigs[index]?.dailyFuseWan || "",
+        hourlyWarningWan: activity.riskSceneConfigs[index]?.hourlyWarningWan || "",
+        hourlyFuseWan: activity.riskSceneConfigs[index]?.hourlyFuseWan || ""
+      }));
+      return activity.riskScenes;
+    }
+
+    function collectRiskScenes(activity) {
+      const sceneInputs = [...document.querySelectorAll("[data-risk-scene]")];
+      if (sceneInputs.length) {
+        activity.riskScenes = sceneInputs.map(input => input.value.trim()).filter(Boolean);
+        ensureRiskScenes(activity);
+        activity.riskSceneStatus = "待风控产品确认";
+        activity.riskSceneChanged = true;
+      }
+    }
+
+    function collectRiskControls(activity) {
+      ensureRiskScenes(activity);
+      activity.dailyBudgetWan = document.getElementById("activityDailyBudgetWan")?.value?.trim() || activity.dailyBudgetWan || "";
+      activity.riskSceneConfigs = activity.riskScenes.map((scene, index) => ({
+        scene,
+        dailyBudgetWan: document.querySelector(`[data-risk-control="dailyBudgetWan-${index}"]`)?.value?.trim() || "",
+        dailyWarningWan: document.querySelector(`[data-risk-control="dailyWarningWan-${index}"]`)?.value?.trim() || "",
+        dailyFuseWan: document.querySelector(`[data-risk-control="dailyFuseWan-${index}"]`)?.value?.trim() || "",
+        hourlyWarningWan: document.querySelector(`[data-risk-control="hourlyWarningWan-${index}"]`)?.value?.trim() || "",
+        hourlyFuseWan: document.querySelector(`[data-risk-control="hourlyFuseWan-${index}"]`)?.value?.trim() || ""
+      }));
+    }
+
+    function parseRiskDocument(activityId) {
+      const activity = getActivityById(activityId || state.activeActivityId);
+      if (!activity) return;
+      const file = document.getElementById("riskDocInput")?.files?.[0];
+      activity.riskDocName = file?.name || "风控对接文档-示例.docx";
+      activity.riskScenes = ["黑产识别", "设备风险", "频控", "异常下单"];
+      activity.riskSceneStatus = "待风控产品确认";
+      activity.riskSceneChanged = false;
+      ensureRiskScenes(activity);
+      showToast(`已解析${activity.riskDocName}，请确认风控场景`);
+      renderView();
+    }
+
+    function cRiskFormView() {
+      const activity = getActivityById(state.activeActivityId) || state.cActivities[0];
+      const isRiskId = state.activeActivityMode === "riskId";
+      const isBizReview = state.activeActivityMode === "bizReview";
+      const stageKey = activity.riskStage || "threshold";
+      const stage = riskStageMap[stageKey] || riskStageMap.threshold;
+      const riskActionMap = {
+        threshold: "确认风控场景并进入预算",
+        points: "确认风控场景并进入预算",
+        budget: "保存活动每日预算并进入确认",
+        riskConfirm: "确认风控场景和预算并完成配置"
+      };
+      if (isRiskId) {
+        return `<div class="crumb">营销活动管理系统 / C端项目 / 活动风控配置</div><div class="config-shell"><div class="config-modal"><h3>创建活动风控ID</h3><div class="page-sub" style="margin:4px 0 14px;">上方是产品已经填写的活动信息，风控产品只需补充风控ID和风控负责人。</div><section class="lite-card" style="margin-bottom:14px;background:#f5f8ff;"><strong>产品已填写的活动信息</strong><div class="config-grid" style="margin-top:10px;"><div class="field"><label>活动名称</label><input value="${activity.name}" readonly /></div><div class="field"><label>活动ID</label><input value="${activity.id}" readonly /></div><div class="field"><label>立项ID</label><input value="${activity.projectId}" readonly /></div><div class="field"><label>券活动ID</label><input value="${activity.couponId}" readonly /></div><div class="field"><label>产品负责人</label><input value="${activity.owners.pm}" readonly /></div><div class="field"><label>活动PRD文档链接</label>${activity.prdDocUrl ? `<div style="display:flex;gap:8px;align-items:center;"><input value="${activity.prdDocUrl}" readonly style="flex:1;" /><a class="btn ghost" href="${activity.prdDocUrl}" target="_blank" rel="noopener">查看文档</a></div>` : `<input value="未填写" readonly />`}</div></div></section><div class="config-grid"><div class="field"><label>风控ID</label><input id="riskIdInput" value="${activity.riskId || `risk_${activity.id.toLowerCase().replace(/-/g, "_")}`}" /></div><div class="field"><label>风控负责人</label><input id="riskOwnerInput" value="${activity.owners.risk}" /></div></div><div class="config-footer"><button class="btn ghost" data-nav="c-activity">取消</button><button class="btn primary" data-action="save-risk-id" data-id="${activity.id}">保存并创建风控ID</button></div></div></div>`;
+      }
+      if (isBizReview) {
+        if (activity.businessFilled && (!Array.isArray(activity.businessItems) || activity.businessItems.length === 0)) {
+          activity.businessItems = [{ name: `${activity.name}-业务信息1`, id: `${activity.id.replace("ACT", "biz")}-01`, play: "新客拉新激励", pool: "暑期拉新补贴品池", userType: "新注册用户" }];
+        }
+        const items = activity.businessItems || [];
+        const businessSummary = items.length ? items.map((item, index) => `<div class="lite-card" style="margin-top:8px;background:#fbfcff;"><strong>业务信息 ${index + 1}</strong><div class="node-lock-tip">${item.name || "未命名业务"} · 业务ID：${item.id || "-"}</div><div style="margin-top:6px;color:#4c6287;">玩法：${item.play || "-"} · 补贴品池：${item.pool || "-"} · 用户类型：${item.userType || "-"}</div></div>`).join("") : `<div class="node-lock-tip">暂无业务信息（请先返回业务信息表单填写）</div>`;
+        const riskLine = `<div class="node-lock-tip" style="margin-top:8px;">同一风控ID（${activity.riskId || "-"}）下共 ${items.length} 条业务信息</div>`;
+        return `<div class="crumb">营销活动管理系统 / C端项目 / 活动风控配置</div><div class="config-shell"><div class="config-modal"><h3>确认活动创建信息</h3><div class="page-sub" style="margin:4px 0 14px;">风控产品确认产品活动信息、风控ID、风控负责人和数据填写的业务信息是否一致。</div><section class="lite-card" style="background:#f5f8ff;"><strong>产品已填写的活动信息</strong><div class="config-grid" style="margin-top:10px;"><div class="field"><label>活动名称</label><input value="${activity.name}" readonly /></div><div class="field"><label>活动ID</label><input value="${activity.id}" readonly /></div><div class="field"><label>立项ID</label><input value="${activity.projectId}" readonly /></div><div class="field"><label>产品负责人</label><input value="${activity.owners.pm}" readonly /></div><div class="field"><label>活动PRD文档链接</label>${activity.prdDocUrl ? `<div style="display:flex;gap:8px;align-items:center;"><input value="${activity.prdDocUrl}" readonly style="flex:1;" /><a class="btn ghost" href="${activity.prdDocUrl}" target="_blank" rel="noopener">查看文档</a></div>` : `<input value="未填写" readonly />`}</div></div></section><section class="lite-card" style="margin-top:12px;background:#f8fbff;"><strong>风控填写信息</strong><div class="config-grid" style="margin-top:10px;"><div class="field"><label>风控ID</label><input value="${activity.riskId || "-"}" readonly /></div><div class="field"><label>风控负责人</label><input value="${activity.owners.risk}" readonly /></div></div></section><section class="lite-card" style="margin-top:12px;background:#f8fbff;"><strong>业务填写信息</strong>${riskLine}${businessSummary}<div class="node-lock-tip" style="margin-top:8px;">是否需要对账：${activity.needRecon ? "是" : "否"}${activity.needRecon ? ` · 数据对账负责人企微ID：${activity.owners.reconDataWecomId || "未填写"}` : ""}</div></section><div class="config-footer"><button class="btn ghost" data-nav="c-activity">取消</button><button class="btn primary" data-action="save-biz-review" data-id="${activity.id}">确认并完成活动创建</button></div></div></div>`;
+      }
+      ensureRiskScenes(activity);
+      if (["threshold", "points"].includes(stageKey)) {
+        const scenes = activity.riskScenes.map((scene, index) => `<div class="field"><label>风控场景 ${index + 1}</label><input data-risk-scene value="${scene}" /></div>`).join("");
+        return `<div class="crumb">营销活动管理系统 / C端项目 / 活动风控配置</div><div class="config-shell"><div class="config-modal"><h3>活动风控配置 · 待策略确认风控点位</h3><div class="page-sub" style="margin:4px 0 14px;">上传风控对接文档后自动解析风控场景，由风控策略确认场景是否正确；修改场景后必须重新确认。</div><div class="config-grid"><div class="field"><label>活动ID</label><input value="${activity.id}" readonly /></div><div class="field"><label>活动名称</label><input value="${activity.name}" readonly /></div><div class="field"><label>风控负责人</label><input value="${activity.owners.risk}" readonly /></div><div class="field"><label>当前处理节点</label><input value="${stage.text}" readonly /></div></div><section class="lite-card" style="margin-top:12px;background:#f5f8ff;"><div class="head-row"><strong>上传风控对接文档并解析场景</strong><span class="status ${activity.riskSceneStatus === "已确认" ? "s-success" : "s-warn"}">${activity.riskSceneStatus || "待上传文档"}</span></div><div class="toolbar" style="margin-top:10px;"><input class="input" id="riskDocInput" type="file" accept=".doc,.docx,.pdf,.md,.txt" /><button class="btn ghost" data-action="parse-risk-doc" data-id="${activity.id}">上传并解析</button></div><div class="node-lock-tip">${activity.riskDocName ? `当前文档：${activity.riskDocName}` : "支持 doc/docx/pdf/md/txt 示例解析"}</div></section><section class="lite-card" style="margin-top:12px;background:#fbfcff;"><div class="head-row"><strong>解析出的风控场景</strong><span class="node-lock-tip">可修改，修改后需重新确认</span></div><div class="config-grid" style="margin-top:10px;">${scenes}</div><div class="config-footer" style="padding-bottom:0;"><button class="btn ghost" data-action="save-risk-scenes" data-id="${activity.id}">保存修改并重新确认</button></div></section><div class="config-footer"><button class="btn ghost" data-nav="c-activity">取消</button><button class="btn primary" data-action="advance-risk-config-stage" data-id="${activity.id}">${riskActionMap[stageKey]}</button></div></div></div>`;
+      }
+      if (stageKey === "budget") {
+        return `<div class="crumb">营销活动管理系统 / C端项目 / 活动风控配置</div><div class="config-shell"><div class="config-modal"><h3>活动风控配置 · 待产品填写活动预算</h3><div class="page-sub" style="margin:4px 0 14px;">活动预算只填写一个口径：每天预算多少万元。</div><div class="config-grid"><div class="field"><label>活动ID</label><input value="${activity.id}" readonly /></div><div class="field"><label>活动名称</label><input value="${activity.name}" readonly /></div><div class="field"><label>活动每日预算（万元）</label><input id="activityDailyBudgetWan" type="number" min="0" step="0.1" value="${activity.dailyBudgetWan || ""}" placeholder="例如：50" /></div><div class="field"><label>风控场景</label><input value="${activity.riskScenes.join(" / ")}" readonly /></div></div><div class="config-footer"><button class="btn ghost" data-nav="c-activity">取消</button><button class="btn primary" data-action="advance-risk-config-stage" data-id="${activity.id}">${riskActionMap.budget}</button></div></div></div>`;
+      }
+      const configs = activity.riskSceneConfigs.map((item, index) => `<tr><td><strong>${item.scene}</strong></td><td><input class="input" data-risk-control="dailyBudgetWan-${index}" value="${item.dailyBudgetWan}" placeholder="预算" /></td><td><input class="input" data-risk-control="dailyWarningWan-${index}" value="${item.dailyWarningWan}" placeholder="预警" /></td><td><input class="input" data-risk-control="dailyFuseWan-${index}" value="${item.dailyFuseWan}" placeholder="熔断" /></td><td><input class="input" data-risk-control="hourlyWarningWan-${index}" value="${item.hourlyWarningWan}" placeholder="预警" /></td><td><input class="input" data-risk-control="hourlyFuseWan-${index}" value="${item.hourlyFuseWan}" placeholder="熔断" /></td></tr>`).join("");
+      return `<div class="crumb">营销活动管理系统 / C端项目 / 活动风控配置</div><div class="config-shell"><div class="config-modal" style="max-width:1180px;"><h3>活动风控配置 · 待风控产品确认并配置</h3><div class="page-sub" style="margin:4px 0 14px;">风控产品确认风控场景和活动预算，并填写不同场景每天/每小时的预警值和熔断值。</div><div class="config-grid"><div class="field"><label>活动ID</label><input value="${activity.id}" readonly /></div><div class="field"><label>活动名称</label><input value="${activity.name}" readonly /></div><div class="field"><label>活动每日总预算（万元）</label><input value="${activity.dailyBudgetWan || "-"}" readonly /></div><div class="field"><label>风控场景确认状态</label><input value="${activity.riskSceneStatus || "待确认"}" readonly /></div></div><section class="lite-card" style="margin-top:12px;background:#fbfcff;overflow:auto;"><table><thead><tr><th>风控场景</th><th>场景预算<br />每天（万元）</th><th>每天预警<br />（万元）</th><th>每天熔断<br />（万元）</th><th>每小时预警<br />（万元）</th><th>每小时熔断<br />（万元）</th></tr></thead><tbody>${configs}</tbody></table></section><div class="config-footer"><button class="btn ghost" data-nav="c-activity">取消</button><button class="btn primary" data-action="advance-risk-config-stage" data-id="${activity.id}">${riskActionMap.riskConfirm}</button></div></div></div>`;
+    }
+
+    function cCircleFormView() {
+      const activity = getActivityById(state.activeActivityId) || state.cActivities[0];
+      return `
+        <div class="crumb">营销活动管理系统 / C端项目 / 圈品配置</div>
+        <div class="config-shell">
+          <div class="config-modal">
+            <h3>圈品配置</h3>
+            <div class="config-grid">
+              <div class="field"><label>活动ID</label><input value="${activity.id}" /></div>
+              <div class="field"><label>活动名称</label><input value="${activity.name}" /></div>
+              <div class="field"><label>人群规则</label><input value="365资深买家 + 近30天下单1-6单" /></div>
+              <div class="field"><label>圈品负责人</label><input value="${activity.owners.pm}" /></div>
+            </div>
+            <div class="config-footer">
+              <button class="btn ghost" data-nav="c-activity">取消</button>
+              <button class="btn primary" data-action="save-circle-config" data-id="${activity.id}">保存并完成圈品</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 对账五节点：序号 1-5 与 reconStage 的映射
+    const reconNodeNames = ["对账提需", "风控确认", "对账排期", "对账计算", "数据核对"];
+    const reconStageToStep = {
+      request: 1, riskConfirm: 2, schedule: 3, devSchedule: 3, devCompute: 4, compute: 4, check: 5, dataCheck: 5, done: 6
+    };
+
+    function ensureReconDetail(activity) {
+      if (!activity.reconDetail) {
+        activity.reconDetail = {
+          crowdRule: `${activity.name}-人群包规则（数据在"活动业务配置"点击"去对账"时填写）`,
+          demandTime: "2026-07-08 14:20",
+          riskConfirm: { result: "", opinion: "", person: "", wecomId: "", time: "" },
+          schedule: { date: "", person: "", time: "" },
+          compute: { taskId: "", tableName: "", count: "", time: "" },
+          dataCheck: { result: "", opinion: "", person: "", time: "" }
+        };
+      }
+      activity.reconDetail.riskConfirm = activity.reconDetail.riskConfirm || { result: "", opinion: "", person: "", wecomId: "", time: "" };
+      if (!("wecomId" in activity.reconDetail.riskConfirm)) activity.reconDetail.riskConfirm.wecomId = "";
+      return activity.reconDetail;
+    }
+
+    // 当前活跃对账节点号（1-5）；已完成对账返回 6
+    function getReconCurrentStep(activity) {
+      if (activity.nodes.recon) return 6;
+      return reconStageToStep[activity.reconStage || "request"] || 1;
+    }
+
+    function cReconDetailView() {
+      const activity = getActivityById(state.activeActivityId) || state.cActivities.find(item => item.needRecon) || state.cActivities[0];
+      const d = ensureReconDetail(activity);
+      const cur = getReconCurrentStep(activity);          // 1-6
+      const done = activity.nodes.recon;
+      const stageText = done ? "已完成" : (reconStageMap[activity.reconStage || "request"]?.text || "待数据提需");
+
+      // 进度条 5 段
+      const fillPercent = done ? 100 : ((cur - 1) / 4) * 100;
+      const steps = reconNodeNames.map((nm, i) => {
+        const n = i + 1;
+        let cls = "pending", circle = String(n);
+        if (n < cur || done) { cls = "completed"; circle = "✓"; }
+        else if (n === cur && !done) { cls = "active"; }
+        return `<div class="rc-step ${cls}"><div class="rc-circle">${circle}</div><div class="rc-label">${nm}</div></div>`;
+      }).join("");
+
+      const stateOf = (n) => (n < cur || done) ? "completed" : (n === cur && !done ? "active" : "pending");
+      const statusTextOf = (n, activeText) => {
+        const st = stateOf(n);
+        return st === "completed" ? "已完成" : (st === "active" ? activeText : "待处理");
+      };
+
+      // —— 节点 1：对账提需（活动信息统一从 activity 读取）——
+      const card1 = `
+        <div class="node-field"><div class="node-field-label">业务ID</div><div class="node-field-value">${(activity.businessItems && activity.businessItems[0] && activity.businessItems[0].id) || activity.id.replace("ACT", "biz")}</div></div>
+        <div class="node-field"><div class="node-field-label">活动名称</div><div class="node-field-value">${activity.name}</div></div>
+        <div class="node-field"><div class="node-field-label">活动ID</div><div class="node-field-value">${activity.id}</div></div>
+        <div class="node-field"><div class="node-field-label">人群包规则</div><div class="node-field-value">${d.crowdRule}</div></div>
+        <div class="node-field"><div class="node-field-label">需求负责人</div><div class="node-field-value">${activity.owners.reconData}</div></div>
+        <div class="node-field"><div class="node-field-label">数据对账负责人企微ID</div><div class="node-field-value">${activity.owners.reconDataWecomId || "未填写"}</div></div>
+        <div class="node-field"><div class="node-field-label">提交时间</div><div class="node-field-value">${d.demandTime}</div></div>`;
+
+      // —— 节点 2：风控确认 ——
+      let card2, footer2 = "";
+      if (d.riskConfirm.person) {
+        const ok = d.riskConfirm.result === "pass";
+        card2 = `
+          <div class="node-field"><div class="node-field-label">审核结论</div><div class="node-field-value ${ok ? "success" : ""}">${ok ? "✅ 审核通过" : "❌ 审核不通过"}</div></div>
+          ${d.riskConfirm.opinion ? `<div class="node-field"><div class="node-field-label">审核意见</div><div class="node-field-value">${d.riskConfirm.opinion}</div></div>` : ""}
+          <div class="node-field"><div class="node-field-label">风控对账负责人企微ID</div><div class="node-field-value">${d.riskConfirm.wecomId || "-"}</div></div>
+          <div class="node-field"><div class="node-field-label">确认人 / 时间</div><div class="node-field-value">${d.riskConfirm.person} · ${d.riskConfirm.time}</div></div>`;
+      } else if (cur === 2 && !done) {
+        card2 = `
+          <div class="node-field"><div class="node-field-label"><span class="req">*</span> 审核结论</div>
+            <div style="display:flex;gap:14px;margin-top:6px;">
+              <label class="rc-radio"><input type="radio" name="reconVerify" value="pass"> 审核通过</label>
+              <label class="rc-radio"><input type="radio" name="reconVerify" value="fail"> 审核不通过</label>
+            </div></div>
+          <div class="node-field"><div class="node-field-label"><span class="req">*</span> 风控对账负责人企微ID</div><input id="reconRiskWecomId" class="input" value="${d.riskConfirm.wecomId || ""}" placeholder="请输入风控对账负责人企微ID" /></div>
+          <div class="node-field"><div class="node-field-label">审核意见（选填）</div><textarea id="reconRiskOpinion" class="input" style="height:60px;resize:vertical;" placeholder="风控产品填写审核意见..."></textarea></div>`;
+        footer2 = `<div class="node-card-footer"><button class="btn primary" data-action="advance-recon-stage" data-id="${activity.id}">提交风控确认</button></div>`;
+      } else {
+        card2 = `<div class="node-field"><div class="node-field-value muted">等待风控产品确认</div></div>`;
+      }
+
+      // —— 节点 3：对账排期 ——
+      let card3, footer3 = "";
+      if (d.schedule.person) {
+        card3 = `
+          <div class="node-field"><div class="node-field-label"><span class="req">*</span> 预计对账完成时间</div><div class="node-field-value">${d.schedule.date}</div></div>
+          <div class="node-field"><div class="node-field-label">排期人 / 时间</div><div class="node-field-value">${d.schedule.person} · ${d.schedule.time}</div></div>`;
+      } else if (cur === 3 && !done) {
+        card3 = `<div class="node-field"><div class="node-field-label"><span class="req">*</span> 预计对账完成时间</div><input class="input" type="date" /></div>`;
+        footer3 = `<div class="node-card-footer"><button class="btn primary" data-action="advance-recon-stage" data-id="${activity.id}">提交排期</button></div>`;
+      } else {
+        card3 = `<div class="node-field"><div class="node-field-value muted">等待风控开发排期</div></div>`;
+      }
+
+      // —— 节点 4：对账计算 ——
+      let card4, footer4 = "";
+      if (d.compute.taskId) {
+        card4 = `
+          <div class="node-field"><div class="node-field-label"><span class="req">*</span> 任务ID</div><div class="node-field-value">${d.compute.taskId}</div></div>
+          <div class="node-field"><div class="node-field-label"><span class="req">*</span> 数据表名</div><div class="node-field-value">${d.compute.tableName}</div></div>
+          <div class="node-field"><div class="node-field-label">人群量级（选填）</div><div class="node-field-value">${d.compute.count}</div></div>
+          <div class="node-field"><div class="node-field-label">更新时间</div><div class="node-field-value">${d.compute.time}</div></div>`;
+      } else if (cur === 4 && !done) {
+        card4 = `
+          <div class="node-field"><div class="node-field-label"><span class="req">*</span> 任务ID</div><input class="input" placeholder="请输入风控开发计算任务ID" /></div>
+          <div class="node-field"><div class="node-field-label"><span class="req">*</span> 数据表名</div><input class="input" placeholder="请输入结果数据表名" /></div>
+          <div class="node-field"><div class="node-field-label">人群量级（选填）</div><input class="input" placeholder="选填" /></div>`;
+        footer4 = `<div class="node-card-footer"><button class="btn primary" data-action="advance-recon-stage" data-id="${activity.id}">提交计算结果</button></div>`;
+      } else {
+        card4 = `<div class="node-field"><div class="node-field-value muted">等待风控开发计算</div></div>`;
+      }
+
+      // —— 节点 5：数据核对 ——
+      let card5, footer5 = "";
+      if (d.dataCheck.person) {
+        const ok = d.dataCheck.result === "pass";
+        card5 = `
+          <div class="node-field"><div class="node-field-label">核对结论</div><div class="node-field-value ${ok ? "success" : ""}">${ok ? "✅ 核对通过" : "❌ 核对不通过"}</div></div>
+          ${d.dataCheck.opinion ? `<div class="node-field"><div class="node-field-label">核对意见</div><div class="node-field-value">${d.dataCheck.opinion}</div></div>` : ""}
+          <div class="node-field"><div class="node-field-label">核对人 / 时间</div><div class="node-field-value">${d.dataCheck.person} · ${d.dataCheck.time}</div></div>`;
+      } else if (cur === 5 && !done) {
+        card5 = `
+          <div class="warn-box">⚠ 核对不通过将回退至节点4（对账计算），请风控开发重新计算。</div>
+          <div class="node-field"><div class="node-field-label"><span class="req">*</span> 核对结论</div>
+            <div style="display:flex;gap:14px;margin-top:6px;">
+              <label class="rc-radio"><input type="radio" name="reconCheck" value="pass"> 核对通过</label>
+              <label class="rc-radio"><input type="radio" name="reconCheck" value="fail"> 核对不通过</label>
+            </div></div>
+          <div class="node-field"><div class="node-field-label">核对意见（选填）</div><textarea class="input" style="height:60px;resize:vertical;" placeholder="数据产品填写核对意见..."></textarea></div>`;
+        footer5 = `<div class="node-card-footer"><button class="btn primary" data-action="advance-recon-stage" data-id="${activity.id}">提交核对</button></div>`;
+      } else {
+        card5 = `<div class="node-field"><div class="node-field-value muted">等待数据组核对</div></div>`;
+      }
+
+      const cardBlock = (n, title, owner, body, footer) => {
+        const st = stateOf(n);
+        return `<div class="node-card ${st}">
+          <div class="node-card-header">
+            <div class="node-card-title"><span class="num">${n}</span> ${title}<span class="rc-owner">${owner}</span></div>
+            <span class="node-card-status">${statusTextOf(n, n === 5 ? "进行中" : (n === 2 ? "待确认" : (n === 3 ? "待排期" : "进行中")))}</span>
+          </div>
+          <div class="node-card-body">${body}</div>
+          ${footer || ""}
+        </div>`;
+      };
+
+      const completedNodes = done ? 5 : cur - 1;
+      const inProgressNodes = done ? 0 : 1;
+
+      return `
+        <div class="crumb">营销活动管理系统 / C端项目 / 对账任务管理</div>
+        <button class="tiny-link" data-nav="c-recon" style="margin-bottom:8px;">← 返回对账任务列表</button>
+
+        <div class="detail-banner">
+          <div style="font-size:16px;font-weight:700;opacity:0.95;">对账任务详情 · ${stageText}</div>
+          <div style="font-size:22px;font-weight:800;line-height:1.15;margin-top:4px;position:relative;z-index:1;">${activity.name}</div>
+          <div class="detail-kv">
+            <div><label>活动ID</label><span>${activity.id}</span></div>
+            <div><label>业务ID</label><span>${(activity.businessItems && activity.businessItems[0] && activity.businessItems[0].id) || "-"}</span></div>
+            <div><label>对账数据负责人</label><span>${activity.owners.reconData}</span></div>
+            <div><label>对账风控开发</label><span>${activity.owners.reconRisk}</span></div>
+            <div><label>当前节点</label><span>节点${done ? 5 : cur} · ${done ? "数据核对" : reconNodeNames[cur - 1]}</span></div>
+            <div><label>券活动ID</label><span>${activity.couponId}</span></div>
+          </div>
+        </div>
+
+        <section class="card panel" style="margin-bottom:16px;">
+          <div class="progress-title" style="font-weight:700;margin-bottom:16px;color:#142749;">任务进度</div>
+          <div class="rc-steps"><div class="rc-line"><div class="rc-line-fill" style="width:${fillPercent}%"></div></div>${steps}</div>
+        </section>
+
+        <div class="info-strip">C端激励人群包对账流程：对账提需 → 风控确认 → 对账排期 → 对账计算 → 数据核对 → 完成后状态同步至活动管理页。核对不通过将回退对账计算。</div>
+
+        <div class="nodes-grid">
+          ${cardBlock(1, "对账提需", activity.owners.reconData, card1, "")}
+          ${cardBlock(2, "风控确认", activity.owners.reconRisk, card2, footer2)}
+          ${cardBlock(3, "对账排期", activity.owners.reconRisk, card3, footer3)}
+          ${cardBlock(4, "对账计算", activity.owners.reconRisk, card4, footer4)}
+          ${cardBlock(5, "数据核对", activity.owners.reconData, card5, footer5)}
+        </div>
+
+        <div class="bottom-metrics">
+          <div class="metric"><div class="num">5</div><label>总流程节点</label></div>
+          <div class="metric"><div class="num">${completedNodes}</div><label>已完成节点</label></div>
+          <div class="metric"><div class="num">${inProgressNodes}</div><label>进行中节点</label></div>
+          <div class="metric"><div class="num">${Math.round((completedNodes / 5) * 100)}%</div><label>整体进度</label></div>
+        </div>
+      `;
+    }
+
+    function renderView() {
+      const map = {
+        "b-project": bProjectView,
+        "b-demand": bDemandView,
+        "b-recon": bReconView,
+        "c-activity": cActivityView,
+        "c-biz": cBizView,
+        "c-biz-form": cBizFormView,
+        "c-risk": cRiskView,
+        "c-risk-form": cRiskFormView,
+        "c-circle-form": cCircleFormView,
+        "c-recon": cReconView,
+        "c-recon-detail": cReconDetailView
+      };
+
+      const renderFn = map[state.route] || bProjectView;
+      viewMount.innerHTML = renderFn();
+      renderNotifications();
+      notifyPanel.classList.toggle("show", state.notifyPanelOpen);
+    }
+
+    function navigate(route) {
+      state.route = route;
+      state.notifyPanelOpen = false;
+      renderMenu();
+      renderView();
+      if (route !== "c-activity") {
+        activityModalMask.style.display = "none";
+      }
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 1600);
+    }
+
+    function renderActivityExecPreview() {
+      const execList = document.getElementById("activityExecList");
+      const reconOwners = document.getElementById("reconOwners");
+      const reconChecked = document.getElementById("exec-recon")?.checked;
+      const circleChecked = document.getElementById("exec-circle")?.checked;
+
+      if (!execList || !reconOwners) return;
+
+      const steps = ["业务ID配置（必选）", "风控ID配置（必选）"];
+      if (reconChecked) steps.push("对账");
+      if (circleChecked) steps.push("圈品");
+
+      execList.innerHTML = steps.map(item => `<span class="module-pill">${item}</span>`).join("");
+      reconOwners.classList.toggle("show", !!reconChecked);
+    }
+
+    function handleAction(action, target) {
+      if (action === "top-notify") {
+        toggleNotifyPanel();
+        return;
+      }
+      if (action === "task-center-tab") {
+        state.taskCenterTab = target.getAttribute("data-tab") || "todo";
+        renderNotifications();
+        return;
+      }
+      if (action === "task-open") {
+        const activityId = target.getAttribute("data-id") || "";
+        const node = target.getAttribute("data-node") || "";
+        const activity = getActivityById(activityId);
+        if (!activity) return;
+        if (node === "startConfig") {
+          startActivityConfig(activityId);
+          return;
+        }
+        if (!canEnterNode(activity, node)) {
+          showToast(getNodeBlockReason(activity, node));
+          return;
+        }
+        state.activeActivityId = activityId;
+        state.activeActivityMode = node === "bizReview" ? "bizReview" : (node === "risk" ? "riskId" : "riskConfig");
+        const routeMap = { biz: "c-biz-form", bizReview: "c-risk-form", recon: "c-recon-detail", risk: "c-risk-form", riskConfig: "c-risk-form" };
+        const route = routeMap[node];
+        if (route) navigate(route);
+        return;
+      }
+      if (action === "c-activity-tab") {
+        state.activityViewTab = target.getAttribute("data-tab") || "draft";
+        renderView();
+        return;
+      }
+      if (action === "c-activity-filter") {
+        state.activityFilter = target.getAttribute("data-filter") || "all";
+        renderView();
+        return;
+      }
+      if (action === "notify-read-all") {
+        markNotificationsRead();
+        showToast("通知已全部标记为已读");
+        return;
+      }
+      if (action === "open-activity-modal") {
+        activityModalMask.style.display = "flex";
+        renderActivityExecPreview();
+        return;
+      }
+      if (action === "close-activity-modal") {
+        activityModalMask.style.display = "none";
+        return;
+      }
+      if (action === "create-activity") {
+        const name = (document.getElementById("activityName")?.value || "").trim();
+        const projectId = (document.getElementById("projectId")?.value || "").trim();
+        const pm = (document.getElementById("ownerPm")?.value || "").trim();
+        const couponId = document.getElementById("couponId")?.value || "";
+        const prdDocUrl = (document.getElementById("prdDocUrl")?.value || "").trim();
+        if (!name || !projectId || !pm || !couponId) {
+          showToast("请完整填写活动名称、立项ID、产品负责人并选择券活动ID");
+          return;
+        }
+        const suffix = String(state.cActivities.length + 1).padStart(3, "0");
+        const activity = {
+          id: `ACT-2607-${suffix}`,
+          couponId,
+          projectId,
+          name,
+          prdDocUrl: prdDocUrl || "",
+          needRecon: false,
+          needCircle: false,
+          businessFilled: false,
+          creationCompleted: false,
+          configStarted: false,
+          riskStage: "threshold",
+          reconStage: "disabled",
+          owners: { pm, data: "策略产品-待分配", risk: "风控产品-待分配", reconData: "数据负责人-待分配", reconRisk: "风控负责人-待分配" },
+          nodes: { create: true, biz: false, recon: false, risk: false, riskConfig: false, circle: false, online: false }
+        };
+        state.cActivities.unshift(activity);
+        state.activeActivityId = activity.id;
+      state.activityViewTab = "draft";
+      activityModalMask.style.display = "none";
+        triggerNodeNotification(activity, "riskId");
+        navigate("c-activity");
+        showToast("已发起活动创建，待创建风控ID任务已进入待办中心");
+        return;
+      }
+      if (action === "activity-open-node") {
+        const activityId = target.getAttribute("data-id") || "";
+        const node = target.getAttribute("data-node") || "";
+        const activity = getActivityById(activityId);
+        if (!activity) return;
+
+        if (!canEnterNode(activity, node)) {
+          showToast(getNodeBlockReason(activity, node));
+          return;
+        }
+
+        state.activeActivityId = activityId;
+        state.activeActivityMode = node === "bizReview" ? "bizReview" : (node === "risk" ? "riskId" : "riskConfig");
+        const routeMap = {
+          biz: "c-biz-form",
+          bizReview: "c-risk-form",
+          recon: "c-recon-detail",
+          risk: "c-risk-form",
+          riskConfig: "c-risk-form",
+          circle: "c-circle-form"
+        };
+        const route = routeMap[node];
+        if (route) {
+          navigate(route);
+        }
+        return;
+      }
+      if (action === "activity-complete") {
+        const activityId = target.getAttribute("data-id") || "";
+        const node = target.getAttribute("data-node") || "";
+        completeNode(activityId, node);
+        return;
+      }
+      if (action === "start-activity-config") {
+        const activityId = target.getAttribute("data-id") || "";
+        startActivityConfig(activityId);
+        return;
+      }
+      if (action === "save-risk-id") {
+        const activityId = target.getAttribute("data-id") || state.activeActivityId;
+        saveRiskId(activityId);
+        return;
+      }
+      if (action === "parse-risk-doc") {
+        parseRiskDocument(target.getAttribute("data-id") || state.activeActivityId);
+        return;
+      }
+      if (action === "save-risk-scenes") {
+        const activityId = target.getAttribute("data-id") || state.activeActivityId;
+        const activity = getActivityById(activityId);
+        if (!activity) return;
+        collectRiskScenes(activity);
+        pushNotification({ title: "风控场景待重新确认", content: `活动《${activity.name}》的风控场景已修改，请风控产品重新确认。`, to: activity.owners.risk });
+        showToast("场景已保存，已重新发起风控产品确认");
+        renderView();
+        renderNotifications();
+        return;
+      }
+      if (action === "add-business-info") {
+        const activityId = target.getAttribute("data-id") || state.activeActivityId;
+        const activity = getActivityById(activityId);
+        if (!activity || !canEnterNode(activity, "biz")) {
+          showToast(activity ? getNodeBlockReason(activity, "biz") : "未找到活动");
+          return;
+        }
+        collectBusinessItems(activity);
+        activity.businessItems = activity.businessItems || [];
+        activity.businessItems.push({ name: `${activity.name}-业务信息${activity.businessItems.length + 1}`, id: `${activity.id.replace("ACT", "biz")}_${activity.businessItems.length + 1}`, play: "新客拉新激励", pool: "暑期拉新补贴品池", userType: "新注册用户" });
+        state.activeActivityId = activityId;
+        navigate("c-biz-form");
+        return;
+      }
+      if (action === "save-biz-info") { 
+        const activityId = target.getAttribute("data-id") || state.activeActivityId;
+        submitBusinessInfo(activityId);
+        return;
+      }
+      if (action === "save-biz-review") {
+        const activityId = target.getAttribute("data-id") || state.activeActivityId;
+        confirmBusinessInfo(activityId);
+        return;
+      }
+      if (action === "advance-risk-config-stage") {
+        const activityId = target.getAttribute("data-id") || state.activeActivityId;
+        advanceRiskConfigStage(activityId);
+        return;
+      }
+      if (action === "advance-recon-stage") {
+        const activityId = target.getAttribute("data-id") || state.activeActivityId;
+        advanceReconStage(activityId);
+        return;
+      }
+      if (action === "save-circle-config") {
+        const activityId = target.getAttribute("data-id") || state.activeActivityId;
+        completeNode(activityId, "circle");
+        state.activeActivityId = activityId;
+        navigate("c-activity");
+        return;
+      }
+      if (action === "activity-online-check") {
+        const activityId = target.getAttribute("data-id") || "";
+        const activity = getActivityById(activityId);
+        if (!activity) return;
+        if (!canEnterNode(activity, "online")) {
+          showToast(getNodeBlockReason(activity, "online"));
+          return;
+        }
+        showToast(`活动《${activity.name}》可上线`);
+        return;
+      }
+      if (action === "b2-search") {
+        const targetVal = document.getElementById("b2Target")?.value || "全部";
+        const resourceVal = document.getElementById("b2Resource")?.value || "全部";
+        const kwVal = document.getElementById("b2Keyword")?.value || "";
+        state.bDemandFilter.target = targetVal;
+        state.bDemandFilter.resource = resourceVal;
+        state.bDemandFilter.keyword = kwVal;
+        renderView();
+        showToast("已按筛选条件更新列表");
+        return;
+      }
+      if (action === "b2-reset") {
+        state.bDemandFilter.target = "全部";
+        state.bDemandFilter.resource = "全部";
+        state.bDemandFilter.keyword = "";
+        renderView();
+        showToast("已重置筛选");
+        return;
+      }
+      if (action === "c2-edit") {
+        state.activeActivityId = state.cActivities[0]?.id || "";
+        navigate("c-biz-form");
+        return;
+      }
+      if (action === "c3-edit") {
+        state.activeActivityId = state.cActivities[0]?.id || "";
+        state.activeActivityMode = "riskConfig";
+        navigate("c-risk-form");
+        return;
+      }
+      if (action === "c4-edit") {
+        state.activeActivityId = state.cActivities.find(item => item.needRecon && !item.nodes.recon)?.id || "";
+        navigate("c-recon-detail");
+        return;
+      }
+      if (action === "detail-pass") {
+        if (state.activeActivityId) advanceReconStage(state.activeActivityId);
+        showToast("核对结果已保存，已尝试推进下一对账环节");
+        return;
+      }
+      if (action === "detail-reject") {
+        showToast("核对结论已标记为：不通过");
+        return;
+      }
+      if (action === "detail-save") {
+        showToast("核对结果已保存");
+        return;
+      }
+      if (action === "top-open") {
+        showToast("已触发打开 WorkBuddy（示意）");
+        return;
+      }
+      const text = target.textContent?.trim() || action;
+      showToast(`已触发：${text}`);
+    }
+
+    document.addEventListener("click", (event) => {
+      if (state.notifyPanelOpen) {
+        const inNotify = event.target.closest("#notifyPanel") || event.target.closest('[data-action="top-notify"]');
+        if (!inNotify) {
+          state.notifyPanelOpen = false;
+          notifyPanel.classList.remove("show");
+        }
+      }
+
+      const navEl = event.target.closest("[data-nav]");
+      if (navEl) {
+        const route = navEl.getAttribute("data-nav");
+        if (route) {
+          navigate(route);
+          return;
+        }
+      }
+
+      const actionEl = event.target.closest("[data-action]");
+      if (actionEl) {
+        const action = actionEl.getAttribute("data-action");
+        handleAction(action, actionEl);
+        return;
+      }
+
+      const btn = event.target.closest("button");
+      if (btn) {
+        showToast(`已点击：${btn.textContent.trim()}`);
+      }
+    });
+
+    document.addEventListener("change", (event) => {
+      if (event.target.id === "exec-circle" || event.target.id === "exec-recon") {
+        renderActivityExecPreview();
+      }
+      if (event.target.id === "bizNeedRecon") {
+        const field = document.getElementById("bizReconOwnerIdField");
+        if (field) field.style.display = event.target.value === "是" ? "" : "none";
+      }
+    });
+
+    activityModalMask.addEventListener("click", (event) => {
+      if (event.target === activityModalMask) {
+        activityModalMask.style.display = "none";
+      }
+    });
+
+    renderActivityExecPreview();
+    renderMenu();
+    renderView();
+  </script>
+</body>
+</html>
